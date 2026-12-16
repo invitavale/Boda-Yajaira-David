@@ -163,6 +163,7 @@
                 '<button type="button" class="rg-close" aria-label="Cerrar">&times;</button>' +
                 '<picture><source media="(max-width: 640px)" srcset="' + DRESS_IMG_MOVIL + '">' +
                 '<img src="' + DRESS_IMG + '" alt="Paleta de colores, vestimenta formal. Tonos sugeridos: verde salvia, verde oliva, terracota, naranja quemado, camel, chocolate, burgundy, borgoña y negro." loading="lazy"></picture>' +
+              '<p class="rg-dress-nota">El blanco y sus tonos parecidos (marfil, crema, perla, champán y beige claro) están reservados para la novia.</p>' +
               '</div>' +
             '</div>');
         const o = document.getElementById('rgDressOverlay');

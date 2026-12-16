@@ -206,3 +206,5 @@
 /* Paleta nueva: en celular la imagen es vertical; se puede desplazar dentro */
 .rg-dress { max-height: 92vh; max-height: 92dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
 .rg-dress .rg-close { position: sticky; float: right; margin: 6px 6px -36px 0; z-index: 2; }
+
+.rg-dress-nota { clear: both; margin: 0; padding: .7rem 1rem .9rem; text-align: center; font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 1rem; line-height: 1.3; color: #3A3A35; background: #F7F5EF; }
