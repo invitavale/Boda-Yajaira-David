@@ -3,8 +3,8 @@
    flores y bloques en zigzag), pero con fondo de dibujo colonial
    suave, como el toile de la Original. Se carga DESPUÉS de musgo.css.
    ========================================================= */
-body { background: #E9DFC7 url('img/colonial-fondo.jpg') center top / 760px auto repeat; }
-.content.musgo { background: #EEE5CF url('img/colonial-fondo.jpg') center top / 100% auto repeat-y; box-shadow: 0 0 60px rgba(0,0,0,.25); }
+body { background: #E9DFC7 url('img/colonial-fondo.jpg?v=2') center top / 760px auto repeat; }
+.content.musgo { background: #EEE5CF url('img/colonial-fondo.jpg?v=2') center top / 100% auto repeat-y; box-shadow: 0 0 60px rgba(0,0,0,.25); }
 .content.musgo::before { background: none; }
 
 /* Sombras más suaves sobre fondo claro */
