@@ -69,3 +69,11 @@ body { background: #1F2512 url('img/musgo.jpg') center top / 760px auto repeat; 
 .content.musgo > * { position: relative; }
 .content.musgo > .m-deco { position: absolute; }
 .content.musgo { padding-top: 3.4rem; }
+
+/* ---------- Bloques en zigzag (uno a la izquierda, el siguiente a la derecha) ---------- */
+.musgo .papel-fecha { margin-left: 31%; }
+.musgo .hf-fecha { left: 3%; bottom: -2.6rem; transform: rotate(-8deg) scaleX(-1); }
+.musgo .papel-lugares { margin-left: 4%; }
+.musgo .sb-lugares { left: 6%; }
+.musgo .verde-regalo { margin-left: 27%; }
+.musgo .sec-vestimenta { margin-bottom: 196px; }
