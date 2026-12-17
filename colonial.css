@@ -1,0 +1,21 @@
+/* =========================================================
+   Versión "Colonial": igual que Musgo (sobre con la Zona Colonial,
+   flores y bloques en zigzag), pero con fondo de dibujo colonial
+   suave, como el toile de la Original. Se carga DESPUÉS de musgo.css.
+   ========================================================= */
+body { background: #E9DFC7 url('img/colonial-fondo.jpg') center top / 760px auto repeat; }
+.content.musgo { background: #EEE5CF url('img/colonial-fondo.jpg') center top / 100% auto repeat-y; box-shadow: 0 0 60px rgba(0,0,0,.25); }
+.content.musgo::before { background: none; }
+
+/* Sombras más suaves sobre fondo claro */
+.musgo .papel { filter: saturate(.55) sepia(.12) brightness(1.02) drop-shadow(0 10px 12px rgba(60,50,30,.38)); }
+.musgo .verde { box-shadow: 0 14px 22px -8px rgba(50,45,25,.5), 0 2px 5px rgba(50,45,25,.25); }
+.musgo .carta { filter: sepia(.3) saturate(.6) brightness(1.05) contrast(1.5) drop-shadow(0 6px 8px rgba(60,50,30,.35)); }
+.musgo .arco-v, .musgo .arco-rsvp { filter: drop-shadow(0 14px 16px rgba(50,45,25,.45)); }
+.m-deco, .musgo .m-flor { filter: drop-shadow(0 8px 9px rgba(50,40,20,.4)); }
+
+/* Textos sobre el fondo: oscuros con halo claro, como la Original */
+.musgo .p-nombres, .musgo .pie-nombres { color: #1F1F1C; text-shadow: 0 0 10px rgba(240,232,212,.95), 0 0 22px rgba(240,232,212,.9), 0 0 3px rgba(240,232,212,1); }
+.musgo .faltan-tit, .musgo .cuenta span, .musgo .cuenta b { color: #1F1F1C; text-shadow: 0 0 10px rgba(240,232,212,.95), 0 0 3px rgba(240,232,212,1); }
+.musgo .cuenta small { color: #4A4A42; text-shadow: 0 0 6px rgba(240,232,212,1); }
+.musgo .pie-fecha { box-shadow: 0 4px 10px rgba(60,50,30,.3); }

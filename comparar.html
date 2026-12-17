@@ -13,7 +13,7 @@
   .tabs { display: none; justify-content: center; gap: 8px; padding: 10px; }
   .tabs button { font: inherit; padding: 8px 16px; border-radius: 999px; border: 1px solid #D6B868; background: transparent; color: #F4EEDC; }
   .tabs button.on { background: #D6B868; color: #23281a; }
-  .grid { display: flex; justify-content: center; gap: 28px; padding: 12px 12px 28px; flex-wrap: wrap; }
+  .grid { display: flex; justify-content: center; gap: 22px; padding: 12px 12px 28px; flex-wrap: wrap; }
   .col { display: flex; flex-direction: column; align-items: center; gap: 8px; }
   .col h2 { font-weight: normal; font-size: 1rem; margin: 0; letter-spacing: .08em; text-transform: uppercase; }
   .col a { color: #D6B868; font-size: .8rem; }
@@ -29,16 +29,18 @@
 </head>
 <body>
 <header>
-  <h1>Yajaira &amp; David — dos versiones</h1>
+  <h1>Yajaira &amp; David — tres versiones</h1>
   <p>El sobre de entrada es el mismo; cambia lo que sale al abrirlo.</p>
 </header>
 <div class="tabs">
   <button class="on" data-c="0">Original</button>
   <button data-c="1">Musgo</button>
+  <button data-c="2">Colonial</button>
 </div>
 <div class="grid">
   <div class="col on"><h2>Original</h2><iframe src="./" title="Versión original"></iframe><a href="./" target="_blank">Abrir sola</a></div>
   <div class="col"><h2>Musgo</h2><iframe src="musgo.html" title="Versión musgo"></iframe><a href="musgo.html" target="_blank">Abrir sola</a></div>
+  <div class="col"><h2>Colonial</h2><iframe src="colonial.html" title="Versión colonial"></iframe><a href="colonial.html" target="_blank">Abrir sola</a></div>
 </div>
 <script>
   const b = document.querySelectorAll('.tabs button'), c = document.querySelectorAll('.col');
