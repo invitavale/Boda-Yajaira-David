@@ -1,0 +1,81 @@
+/* =========================================================
+   Versión "Musgo": la misma invitación sobre un fondo de musgo,
+   con los papeles y flores como una composición sobre la mesa.
+   Se carga DESPUÉS de estilo.css y solo cambia lo visual.
+   ========================================================= */
+:root {
+    --oliva: #3E4826;
+    --oliva-osc: #2F371C;
+    --oliva-tinta: #2F371C;
+}
+body { background: #1F2512 url('img/musgo.jpg') center top / 760px auto repeat; }
+
+.content.musgo {
+    background: #2A3216 url('img/musgo.jpg') center top / 100% auto repeat-y;
+    box-shadow: 0 0 70px rgba(0,0,0,.6);
+}
+/* Sin el toile del inicio: en su lugar, una luz suave arriba y sombra en los bordes */
+.content.musgo::before {
+    background: radial-gradient(120% 60% at 50% 0%, rgba(255,240,200,.10), transparent 70%);
+    -webkit-mask-image: none; mask-image: none;
+    aspect-ratio: auto; bottom: 0;
+}
+.content.musgo::after {
+    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    box-shadow: inset 0 0 90px 30px rgba(10,12,4,.55);
+}
+
+/* Bloques verdes más oscuros, como cartulina sobre el musgo */
+.musgo .verde {
+    background-color: #BFC4A4;
+    background-blend-mode: multiply;
+    border: 1px solid rgba(214,184,104,.55);
+    outline: 1px solid rgba(214,184,104,.35); outline-offset: -7px;
+    box-shadow: 0 18px 26px -8px rgba(0,0,0,.6), 0 3px 6px rgba(0,0,0,.35);
+}
+.musgo .t-dot { background: #4C5733; }
+
+/* Papeles: más cálidos (crema) y con sombra de objeto apoyado */
+.musgo .papel {
+    filter: saturate(.55) sepia(.12) brightness(1.02) drop-shadow(0 14px 14px rgba(0,0,0,.55)) drop-shadow(0 2px 3px rgba(0,0,0,.35));
+}
+.musgo .carta { filter: sepia(.3) saturate(.6) brightness(1.05) contrast(1.5) drop-shadow(0 10px 12px rgba(0,0,0,.55)); }
+.musgo .arco-v, .musgo .arco-rsvp { filter: drop-shadow(0 18px 18px rgba(0,0,0,.6)); }
+.musgo .sobre-flot { filter: saturate(.8) brightness(.95) drop-shadow(0 12px 14px rgba(0,0,0,.55)); }
+.musgo .etiqueta, .musgo .etq-mini { filter: drop-shadow(0 10px 10px rgba(0,0,0,.55)); }
+.musgo .sello-flot { filter: drop-shadow(0 6px 6px rgba(0,0,0,.55)); }
+.musgo .sello-bronce { filter: sepia(.5) saturate(.8) brightness(.6) contrast(1.15) drop-shadow(0 6px 6px rgba(0,0,0,.6)); }
+
+/* Textos que van directo sobre el musgo: en crema */
+.musgo .p-nombres { color: #F4EEDC; text-shadow: 0 2px 12px rgba(0,0,0,.85), 0 0 3px rgba(0,0,0,.6); }
+.musgo .faltan-tit,
+.musgo .cuenta span, .musgo .cuenta b { color: #F4EEDC; text-shadow: 0 2px 10px rgba(0,0,0,.8); }
+.musgo .cuenta small { color: #E4D9B8; text-shadow: 0 1px 6px rgba(0,0,0,.8); }
+.musgo .pie-nombres { color: #F4EEDC; text-shadow: 0 2px 12px rgba(0,0,0,.85); }
+.musgo .pie-fecha { background: rgba(244,238,220,.92); box-shadow: 0 6px 12px rgba(0,0,0,.45); }
+
+/* ---------- Flores (pocas y bien repartidas) ---------- */
+.m-deco { position: absolute; pointer-events: none; filter: drop-shadow(0 10px 12px rgba(0,0,0,.55)); }
+.musgo .m-flor { filter: drop-shadow(0 10px 10px rgba(0,0,0,.55)); }
+
+/* Esquina superior izquierda: ramita de flores detrás de los nombres */
+.m-esquina { z-index: 1; width: 44%; left: -9%; top: -1.4rem; transform: rotate(-8deg); }
+.musgo .sec-portada { z-index: 2; }
+
+/* Anturio junto al papel de los nombres */
+.musgo .hf-nombres { width: 30%; left: 70%; top: -2.2rem; transform: rotate(14deg); }
+/* Rama de hojas saliendo por debajo de la fecha */
+.musgo .hf-fecha { width: 30%; left: 70%; bottom: -3.4rem; transform: rotate(8deg); }
+
+/* Amapolas debajo del bloque de regalos */
+.m-amapolas { z-index: 3; width: 54%; left: 30%; top: calc(100% - 1.9rem); transform: rotate(-4deg); }
+.musgo .sec-regalos { margin-bottom: 4.2rem; }
+
+/* Anturio pequeño en el álbum */
+.musgo .hf-album { width: 24%; right: 1%; bottom: -2.4rem; transform: rotate(-12deg) scaleX(-1); }
+
+/* Ramo grande solo una vez, al lado de la confirmación y medio fuera del borde */
+.m-ramo { z-index: 4; width: 36%; right: -11%; top: -2.6rem; transform: rotate(6deg); }
+
+.content.musgo > * { position: relative; }
+.content.musgo > .m-deco { position: absolute; }
