@@ -77,3 +77,7 @@ body { background: #1F2512 url('img/musgo.jpg') center top / 760px auto repeat; 
 .musgo .sb-lugares { left: 6%; }
 .musgo .verde-regalo { margin-left: 27%; }
 .musgo .sec-vestimenta { margin-bottom: 196px; }
+
+/* Cala con anturio y amaranto en la esquina inferior derecha del sobre de la portada */
+.m-cala { z-index: 3; width: 40%; right: -11%; bottom: -36%; transform: rotate(-4deg); animation: viento-hoja 7s ease-in-out infinite; transform-origin: 40% 10%; }
+.musgo .sec-nombres { margin-top: 2.6rem; }
