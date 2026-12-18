@@ -19,3 +19,19 @@ body { background: #E9DFC7 url('img/colonial-fondo.jpg?v=2') center top / 760px 
 .musgo .faltan-tit, .musgo .cuenta span, .musgo .cuenta b { color: #1F1F1C; text-shadow: 0 0 10px rgba(240,232,212,.95), 0 0 3px rgba(240,232,212,1); }
 .musgo .cuenta small { color: #4A4A42; text-shadow: 0 0 6px rgba(240,232,212,1); }
 .musgo .pie-fecha { box-shadow: 0 4px 10px rgba(60,50,30,.3); }
+
+/* ---------- Portada: acuarela del Hyatt Centric directa, sin marco ---------- */
+.musgo .arco-v.hyatt-v { filter: none; display: block; }
+.intro-activa .arco-wrap { opacity: 1; }
+
+/* ---------- Entrada con video del sobre ---------- */
+.intro.intro-video { background: #5F6B3E; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.intro.intro-video::before { display: none; }
+.iv-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #5F6B3E; }
+@media (min-width: 700px) { .iv-video { object-fit: contain; } .intro.intro-video { background: #2F371C; } }
+.iv-capa { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 1rem; padding: 0 6% max(2.2rem, env(safe-area-inset-bottom)); text-align: center; transition: opacity .5s ease; }
+.iv-pases { margin: 0; background: rgba(244,238,220,.94); border: 1px solid rgba(214,184,104,.8); outline: 1px solid rgba(214,184,104,.45); outline-offset: -6px; border-radius: 14px; padding: .9rem 1.6rem 1rem; box-shadow: 0 12px 26px rgba(0,0,0,.35); max-width: 330px; }
+.iv-hint { font-family: var(--caps); letter-spacing: .08em; font-size: .9rem; font-weight: 600; line-height: 1.35; color: #F4EEDC; text-shadow: 0 1px 8px rgba(0,0,0,.7); animation: iv-pulso 1.8s ease-in-out infinite; }
+@keyframes iv-pulso { 50% { opacity: .55; } }
+.intro.intro-video.is-opening .iv-capa { opacity: 0; pointer-events: none; }
+.intro.intro-video.is-leaving { opacity: 0; transition: opacity 1.2s ease; }
