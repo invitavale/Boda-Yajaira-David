@@ -34,3 +34,16 @@ body { background: #E9DFC7 url('img/colonial-fondo.jpg?v=2') center top / 760px 
 .vintro.is-playing { cursor: default; }
 .vintro.is-playing .iv-capa { opacity: 0; pointer-events: none; }
 .vintro.is-leaving { opacity: 0; transition: opacity 1.1s ease; pointer-events: none; }
+
+/* ---------- Colores de la boda: marfil y crema (el verde se mantiene en los bloques) ---------- */
+:root { --crema: #F7F0E1; --crema-2: #EFE4CC; --marfil: #FBF6EA; }
+body { background: #F3EBDA url('img/colonial-fondo-marfil.jpg?v=2') center top / 760px auto repeat; }
+.content.musgo { background: #F6EFE0 url('img/colonial-fondo-marfil.jpg?v=2') center top / 100% auto repeat-y; }
+.musgo .papel { filter: saturate(.8) sepia(.22) brightness(1.04) drop-shadow(0 10px 12px rgba(90,75,45,.3)); }
+.musgo .carta { filter: sepia(.35) saturate(.7) brightness(1.08) contrast(1.35) drop-shadow(0 6px 8px rgba(90,75,45,.3)); }
+.musgo .sello-bronce { filter: sepia(.6) saturate(.9) brightness(1.15) contrast(1.05) drop-shadow(0 5px 6px rgba(90,75,45,.4)); }
+.musgo .p-nombres, .musgo .pie-nombres,
+.musgo .faltan-tit, .musgo .cuenta span, .musgo .cuenta b { text-shadow: 0 0 10px rgba(251,246,234,.95), 0 0 22px rgba(251,246,234,.9), 0 0 3px rgba(251,246,234,1); }
+.musgo .cuenta small { text-shadow: 0 0 6px rgba(251,246,234,1); }
+.musgo .pie-fecha { background: rgba(239,228,204,.95); border: 1px solid rgba(176,137,58,.45); }
+.m-deco, .musgo .m-flor { filter: drop-shadow(0 6px 8px rgba(90,75,45,.38)); }
