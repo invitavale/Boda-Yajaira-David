@@ -20,8 +20,8 @@ body { background: #E9DFC7 url('img/colonial-fondo.jpg?v=2') center top / 760px 
 .musgo .cuenta small { color: #4A4A42; text-shadow: 0 0 6px rgba(240,232,212,1); }
 .musgo .pie-fecha { box-shadow: 0 4px 10px rgba(60,50,30,.3); }
 
-/* ---------- Portada: acuarela del Hyatt Centric directa, sin marco ---------- */
-.musgo .arco-v.hyatt-v { filter: none; display: block; }
+/* ---------- Dirección: acuarela del Hyatt Centric directa, sin marco ---------- */
+.l-foto { display: block; width: 62%; max-width: 230px; margin: .5rem auto .7rem; }
 .intro-activa .arco-wrap { opacity: 1; }
 
 /* ---------- Entrada con video del sobre ---------- */
