@@ -12,47 +12,83 @@ const UBICACIONES = {
 
 let isPlaying = false;
 
-// ---------- Intro: video del sobre; al tocar se reproduce y al terminar entra la invitación ----------
+// ---------- Video de entrada: al tocar se reproduce; al terminar se ve el sobre colonial ----------
+function setupIntroVideo(alTerminar) {
+    const capa = document.getElementById('videoOverlay');
+    if (!capa) { alTerminar(); return; }
+    const video = document.getElementById('introVideo');
+    let empezo = false, termino = false;
+
+    function terminar() {
+        if (termino) return;
+        termino = true;
+        capa.classList.add('is-leaving');                                      // el destello dorado se funde con el sobre
+        setTimeout(function () { capa.remove(); }, 1200);
+        alTerminar();
+    }
+    function play() {
+        if (empezo) return;
+        empezo = true;
+        capa.classList.add('is-playing');
+        const m = document.getElementById('bgMusic');                         // se desbloquea la música con el toque (iPhone)
+        if (m) { m.muted = true; const q = m.play(); if (q && q.then) q.then(function () { m.pause(); m.currentTime = 0; m.muted = false; }).catch(function () { m.muted = false; }); else m.muted = false; }
+        if (!video) { terminar(); return; }
+        video.addEventListener('timeupdate', function () {
+            if (video.duration && video.currentTime >= video.duration - 0.6) terminar();
+        });
+        video.addEventListener('ended', terminar);
+        video.addEventListener('error', terminar);
+        const p = video.play();
+        if (p && p.catch) p.catch(terminar);
+        setTimeout(terminar, 11000);
+    }
+    capa.addEventListener('click', play);
+    capa.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') play(); });
+    capa.tabIndex = 0;
+}
+
+// ---------- Intro: el sobre se abre y se queda como el sobre de la portada ----------
 function setupIntroEnvelope() {
     const overlay = document.getElementById('introOverlay');
     if (!overlay) { document.body.classList.remove('intro-activa'); enterInvitation(); return; }
-    const video = document.getElementById('introVideo');
-    let opened = false, entered = false;
+    const sobre = document.getElementById('sobre');
+    const arco = document.getElementById('arcoPortada');
+    let opened = false;
     document.documentElement.style.overflow = 'hidden';
     window.scrollTo(0, 0);
 
-    function entrar() {
-        if (entered) return;
-        entered = true;
-        startMusic();
-        overlay.classList.add('is-leaving');                                   // el destello dorado se funde con la invitación
-        enterInvitation();
-        document.body.classList.remove('intro-activa');
-        setTimeout(function () {
-            overlay.remove();
-            document.documentElement.style.overflow = '';
-        }, 1300);
+    function moverSobreAlArco() {
+        const ab = document.getElementById('sobreArco');
+        if (!sobre || !arco || !ab) return;
+        const s = ab.getBoundingClientRect();     // el sobre ya abierto (arco completo)
+        const r = arco.getBoundingClientRect();   // el arco de la portada
+        const k = r.width / s.width;
+        const dx = (r.left + r.width / 2) - (s.left + s.width / 2);
+        const dy = (r.top + r.height / 2) - (s.top + s.height / 2);
+        sobre.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + k + ')';
     }
 
     function open() {
         if (opened) return;
         opened = true;
-        overlay.classList.add('is-opening');
-        const m = document.getElementById('bgMusic');                         // se desbloquea la música con el toque (iPhone) y suena al terminar el video
-        if (m) { m.muted = true; const q = m.play(); if (q && q.then) q.then(function () { if (!entered) { m.pause(); m.currentTime = 0; } m.muted = false; }).catch(function () { m.muted = false; }); else m.muted = false; }
-        if (!video) { entrar(); return; }
-        video.addEventListener('timeupdate', function () {                     // entra un poco antes del final, en pleno destello
-            if (video.duration && video.currentTime >= video.duration - 0.6) entrar();
-        });
-        video.addEventListener('ended', entrar);
-        video.addEventListener('error', entrar);
-        const p = video.play();
-        if (p && p.catch) p.catch(entrar);
-        setTimeout(entrar, 11000);                                             // por si el video no avanza
+        startMusic();
+        overlay.classList.add('is-opening');                                   // el sello se rompe y la solapa se abre
+        setTimeout(function () {                                               // se va la info de la entrada y llega la invitación
+            overlay.classList.add('is-leaving');
+            moverSobreAlArco();
+            enterInvitation();
+        }, 2000);
+        setTimeout(function () {                                               // el sobre queda convertido en el de la portada
+            document.body.classList.remove('intro-activa');
+            overlay.classList.add('se-va');
+        }, 3400);
+        setTimeout(function () {
+            overlay.remove();
+            document.documentElement.style.overflow = '';
+        }, 4000);
     }
     overlay.addEventListener('click', open);
-    overlay.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') open(); });
-    overlay.tabIndex = 0;
+    setupIntroVideo(function () { setTimeout(open, 900); });            // al terminar el video, el sobre se abre solo
 }
 
 // ---------- Parallax suave de los adornos al hacer scroll ----------

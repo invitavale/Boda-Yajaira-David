@@ -23,6 +23,9 @@
     <meta name="twitter:image" content="https://invitavale.com/Boda-Yajaira-David/og-portada.jpg?v=12">
 
     <link rel="preload" as="image" href="img/sobre-intro-poster.jpg">
+    <link rel="preload" as="image" href="img/sobre-solapa-jm.webp">
+    <link rel="preload" as="image" href="img/sobre-cuerpo-jm.webp">
+    <link rel="preload" as="image" href="img/sello-jm.webp">
     <link rel="preload" as="image" href="img/verde.jpg">
     <link rel="preload" as="image" href="img/arco-zc.webp">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,13 +33,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Great+Vibes&family=Cormorant+SC:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="estilo.css?v=31">
     <link rel="stylesheet" href="musgo.css?v=5">
-    <link rel="stylesheet" href="colonial.css?v=4">
+    <link rel="stylesheet" href="colonial.css?v=5">
     <link rel="stylesheet" href="regalo-modal.css?v=10">
 </head>
 <body data-version="colonial" class="intro-activa" data-iv-evento="boda-yajaira-david" data-iv-fecha="2027-03-20T18:30:00-04:00">
 
-    <!-- ===== INTRO: video del sobre (se reproduce al tocar) ===== -->
-    <div id="introOverlay" class="intro intro-video" role="button" aria-label="Toca para abrir la invitación">
+    <!-- ===== VIDEO DE ENTRADA (se reproduce al tocar) ===== -->
+    <div id="videoOverlay" class="vintro" role="button" aria-label="Toca para abrir la invitación">
         <video id="introVideo" class="iv-video" src="sobre-intro.mp4?v=2" poster="img/sobre-intro-poster.jpg" playsinline webkit-playsinline preload="auto"></video>
         <div class="iv-capa">
             <!-- Invitado (panel Invitavale): se llena solo con el enlace personal ?i=CODIGO -->
@@ -49,6 +52,27 @@
             <p class="iv-hint">Toca para abrir<br>la invitación</p>
         </div>
     </div>
+
+    <!-- ===== SOBRE: sale al terminar el video y se abre solo hasta quedar en la portada ===== -->
+    <div id="introOverlay" class="intro" role="button" aria-label="Toca el sello para abrir la invitación">
+        <div class="intro-card">
+            <img class="ic-hoja ic-hoja-1" src="img/hoja-roja.webp" alt="" aria-hidden="true">
+            <img class="ic-hoja ic-hoja-2" src="img/hoja-roja.webp" alt="" aria-hidden="true">
+
+            <p class="ic-kicker">Nuestra boda</p>
+            <h1 class="ic-nombres"><span class="ini">Y</span>ajaira <span class="amp">&amp;</span> <span class="ini">D</span>avid</h1>
+            <p class="ic-fecha">20 de Marzo, 2027</p>
+
+            <div class="sobre" id="sobre">
+                <img class="sobre-arco" id="sobreArco" src="img/arco-zc.webp" alt="" aria-hidden="true">
+                <img class="sobre-cuerpo" src="img/sobre-cuerpo-jm.webp" alt="" aria-hidden="true">
+                <img class="sobre-solapa" src="img/sobre-solapa-jm.webp" alt="" aria-hidden="true">
+                <img class="sobre-sello" src="img/sello-jm.webp" alt="" aria-hidden="true">
+            </div>
+
+        </div>
+    </div>
+
 
     <!-- Reproductor de música (se mantiene) -->
     <div id="musicPlayer" class="music-player" style="display: none;">
@@ -251,7 +275,7 @@
 
     <div id="toast" class="toast" role="status"></div>
 
-    <script src="JAVAB.js?v=45" defer></script>
+    <script src="JAVAB.js?v=46" defer></script>
     <script src="regalo-modal.js?v=10" defer></script>
     <script src="https://invitavale.com/Administraci-n/assets/invitavale-rsvp.js" defer></script>
 </body>
