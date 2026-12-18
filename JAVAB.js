@@ -47,48 +47,16 @@ function setupIntroVideo(alTerminar) {
     capa.tabIndex = 0;
 }
 
-// ---------- Intro: el sobre se abre y se queda como el sobre de la portada ----------
+// ---------- Entrada: video y al terminar, directo a la invitación (portada con el sobre colonial) ----------
 function setupIntroEnvelope() {
-    const overlay = document.getElementById('introOverlay');
-    if (!overlay) { document.body.classList.remove('intro-activa'); enterInvitation(); return; }
-    const sobre = document.getElementById('sobre');
-    const arco = document.getElementById('arcoPortada');
-    let opened = false;
     document.documentElement.style.overflow = 'hidden';
     window.scrollTo(0, 0);
-
-    function moverSobreAlArco() {
-        const ab = document.getElementById('sobreArco');
-        if (!sobre || !arco || !ab) return;
-        const s = ab.getBoundingClientRect();     // el sobre ya abierto (arco completo)
-        const r = arco.getBoundingClientRect();   // el arco de la portada
-        const k = r.width / s.width;
-        const dx = (r.left + r.width / 2) - (s.left + s.width / 2);
-        const dy = (r.top + r.height / 2) - (s.top + s.height / 2);
-        sobre.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + k + ')';
-    }
-
-    function open() {
-        if (opened) return;
-        opened = true;
+    setupIntroVideo(function () {
         startMusic();
-        overlay.classList.add('is-opening');                                   // el sello se rompe y la solapa se abre
-        setTimeout(function () {                                               // se va la info de la entrada y llega la invitación
-            overlay.classList.add('is-leaving');
-            moverSobreAlArco();
-            enterInvitation();
-        }, 2000);
-        setTimeout(function () {                                               // el sobre queda convertido en el de la portada
-            document.body.classList.remove('intro-activa');
-            overlay.classList.add('se-va');
-        }, 3400);
-        setTimeout(function () {
-            overlay.remove();
-            document.documentElement.style.overflow = '';
-        }, 4000);
-    }
-    overlay.addEventListener('click', open);
-    setupIntroVideo(function () { setTimeout(open, 900); });            // al terminar el video, el sobre se abre solo
+        document.body.classList.remove('intro-activa');
+        enterInvitation();
+        setTimeout(function () { document.documentElement.style.overflow = ''; }, 1200);
+    });
 }
 
 // ---------- Parallax suave de los adornos al hacer scroll ----------
