@@ -34,17 +34,23 @@
             musica(true);
             if (quieto) { capa.remove(); entrar(); return; }
             capa.classList.add('abre');
-            setTimeout(function () {                                         // entra a la tarjeta como un zoom
-                const sb = $('sobre'), cr = $('sbCarta').getBoundingClientRect(), r = sb.getBoundingClientRect();
-                const k = Math.max(innerWidth / cr.width, innerHeight / cr.height) * 1.08;
-                const ox = cr.left + cr.width / 2 - r.left, oy = cr.top + cr.height / 2 - r.top;
-                sb.classList.add('zoom');
-                sb.style.transformOrigin = ox + 'px ' + oy + 'px';
-                sb.animate([{ transform: 'none' }, { transform: 'translate(' + (innerWidth / 2 - (r.left + ox)) + 'px,' + (innerHeight / 2 - (r.top + oy)) + 'px) scale(' + k.toFixed(3) + ')' }],
-                    { duration: 1600, easing: 'cubic-bezier(.55,0,.25,1)', fill: 'forwards' });
-            }, 4100);
-            setTimeout(function () { entrar(); capa.classList.add('se-va'); }, 5400);
-            setTimeout(function () { capa.remove(); }, 6400);
+            setTimeout(function () {                                         // la imagen de la tarjeta crece hasta ser la portada
+                const img = document.querySelector('.sb-carta-img'), r = img.getBoundingClientRect();
+                const p = document.createElement('div'); p.className = 'sb-portal';
+                p.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;border-radius:4px';
+                capa.appendChild(p);
+                $('sobre').classList.add('zoom');
+                const W = innerWidth, H = innerHeight;
+                const fin = { left: -W * .02 + 'px', top: -H * .02 + 'px', width: W * 1.04 + 'px', height: H * 1.04 + 'px', borderRadius: '0px' };
+                const an = p.animate([{ left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', borderRadius: '4px' }, fin],
+                    { duration: 1800, easing: 'cubic-bezier(.6,0,.2,1)', fill: 'forwards' });
+                setTimeout(function () { p.classList.add('full'); }, 500);
+                an.onfinish = function () {
+                    entrar();
+                    capa.remove();
+                };
+            }, 4000);
+
         };
         capa.addEventListener('click', abrir);
         capa.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(); } });

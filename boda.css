@@ -51,7 +51,7 @@ button { font: inherit; color: inherit; }
 .sb.zoom .sb-carta p, .sb.zoom .sb-carta small { transition: opacity .5s ease; opacity: 0; }
 .abre .pc-sello img { animation: none; }
 .abre .sb-tapa { animation: sb-abre 2.2s cubic-bezier(.45,0,.25,1) .3s forwards; }
-@keyframes sb-abre { 0% { transform: perspective(1400px) rotateX(0deg); z-index: 5; } 49% { z-index: 5; } 50% { z-index: 0; } 100% { transform: perspective(1400px) rotateX(178deg); z-index: 0; } }
+@keyframes sb-abre { 0% { transform: perspective(1400px) rotateX(0deg); z-index: 5; } 49% { z-index: 5; } 50% { z-index: 0; } 100% { transform: perspective(1400px) rotateX(180deg); z-index: 0; } }
 
 /* ---------- PORTADA (se queda fija; la invitación sube por encima) ---------- */
 .hero { position: fixed; inset: 0; z-index: 0; overflow: hidden; color: #fff; }
@@ -70,7 +70,6 @@ button { font: inherit; color: inherit; }
 .h-cta { position: absolute; left: 0; right: 0; bottom: max(1.6rem, env(safe-area-inset-bottom)); z-index: 2; text-align: center; color: #fff; text-decoration: none; font-family: var(--caps); letter-spacing: .32em; font-size: .9rem; text-shadow: 0 1px 10px rgba(0,0,0,.5); opacity: calc(1 - var(--hp, 0) * 3); }
 .h-cta svg { display: block; margin: .3rem auto 0; width: 22px; animation: h-baja 1.8s ease-in-out infinite; }
 @keyframes h-baja { 50% { transform: translateY(6px); } }
-.hero-fade .hero-img { animation: h-zoom 2.4s cubic-bezier(.2,.7,.2,1) both; }
 .hero-fade .hero-txt > * { animation: h-sube 1.2s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(.35s + var(--i, 0) * .12s); }
 @keyframes h-zoom { from { transform: scale(1.18); } }
 @keyframes h-sube { from { opacity: 0; transform: translateY(24px); } }
@@ -197,3 +196,14 @@ fieldset.campo { border: 0; margin: 0; padding: 0; min-width: 0; }
 @media (max-width: 360px) { .papel { padding: 1.5rem 1rem; } .cuenta span { font-size: 2.2rem; } .cuenta div { min-width: 3.2rem; } }
 .music-button.apagada .m-ondas { display: none; }
 .h-inv { background: rgba(30,20,8,.32); padding: .55rem 1.1rem .6rem; border-radius: 14px; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+
+/* Sin ondas alrededor del sello */
+#introCover .pc-onda { display: none; }
+/* La tarjeta crece hasta ser la portada */
+.sb-portal { position: fixed; z-index: 9500; overflow: hidden; pointer-events: none; background: url('img/portada-zc.jpg?v=1') center 35% / cover no-repeat; }
+.sb-portal::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(35,25,10,.18), rgba(35,25,10,.38) 45%, rgba(35,25,10,.5)); opacity: 0; transition: opacity 1.4s ease; }
+.sb-portal.full::after { opacity: 1; }
+.sb.zoom { transition: transform 1.6s cubic-bezier(.55,0,.25,1), opacity .9s ease .4s; transform: scale(1.25); opacity: 0; }
+#introCover.zoom-bg { background: #E9DFD0; transition: background 1s; }
+.sb-bisagra { left: 2%; right: 2.1%; top: -.7%; height: 1.4%; z-index: 1; background: rgb(229,214,199); opacity: 0; }
+.abre .sb-bisagra { opacity: 1; transition: opacity .1s linear 1.45s; }
