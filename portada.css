@@ -92,3 +92,6 @@
 /* Confirmación: el mismo sobre con la hoja saliendo */
 .musgo .rsvp-arco { --w: min(83vw, 382px); --u: calc(var(--w) / 69); width: var(--w); padding-top: calc(var(--w) * .6); }
 .rsvp-arco .papel-rsvp, .rsvp-arco .papel-rsvp:first-child { position: absolute; z-index: 3; left: 11%; right: 11%; width: auto; top: auto; bottom: 48%; margin: 0; padding: .3rem .1rem calc(var(--w) * .2); }
+
+/* Cerrado: que el forro no se asome por el borde de arriba */
+.pc:not(.abre) .pc-fondo { clip-path: inset(2% .5% .5% .5%); }
