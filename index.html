@@ -26,7 +26,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+SC:wght@500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="img/sb-tapa.webp?v=1">
     <link rel="preload" as="image" href="img/portada-zc.jpg?v=1">
-    <link rel="stylesheet" href="boda.css?v=3">
+    <link rel="stylesheet" href="boda.css?v=6">
     <link rel="stylesheet" href="regalo-modal.css?v=10">
     <link rel="stylesheet" href="efectos.css?v=2">
 </head>
@@ -35,8 +35,10 @@
     <!-- ===== ENTRADA: sobre crema con lazo y sello Y&D. Al tocar se abre y entra la invitación ===== -->
     <div id="introCover" role="button" tabindex="0" aria-label="Toca para abrir la invitación">
         <div class="sb" id="sobre">
-            <div class="sb-cuerpo"><img src="img/sb-cuerpo.webp?v=1" alt=""></div>
-            <div class="sb-tapa"><div><img src="img/sb-tapa.webp?v=1" alt="Sobre crema con una puerta colonial, farol, flores blancas y calas"></div><div class="sb-tapa-rev"><img src="img/sb-tapa-rev.webp?v=1" alt=""></div></div>
+            <div class="sb-interior"><img src="img/sb-interior.webp?v=2" alt=""></div>
+            <div class="sb-carril"><div class="sb-carta" id="sbCarta"><div class="sb-carta-img"></div><p>Yajaira <span>&amp;</span> David</p><small>20 · 03 · 2027</small></div></div>
+            <div class="sb-frente"><img src="img/sb-frente.webp?v=2" alt=""></div>
+            <div class="sb-tapa"><div><img src="img/sb-tapa.webp?v=1" alt="Sobre crema con una puerta colonial, farol, flores blancas y calas"></div><div class="sb-tapa-rev"><img src="img/sb-tapa-rev.webp?v=2" alt=""></div></div>
             <div class="sb-cinta"><img src="img/sb-cinta.webp?v=1" alt=""></div>
             <div class="pc-sello"><img src="img/sb-sello.webp?v=1" alt="Sello dorado Y&amp;D"></div>
         </div>
@@ -99,17 +101,20 @@
                 <p class="tit">Ceremonia</p>
                 <p class="tit-script">En la terraza</p>
                 <img class="foto" src="img/terraza.webp?v=1" alt="Acuarela de la terraza del Hyatt Centric con piscina, sombrillas y vista a la ciudad" loading="lazy">
+                <div class="mapa"><iframe src="https://maps.google.com/maps?q=Hyatt%20Centric%20Santo%20Domingo%2C%20Piantini&amp;t=m&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed" title="Mapa de la ceremonia en la terraza del Hyatt Centric" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>
                 <p class="hora">6:30 p.m.</p>
                 <p class="lugar">Terraza del Hyatt Centric</p>
-                <p class="dir">En el mismo hotel de la recepción</p>
+                <p class="dir">Piantini, Santo Domingo · en el mismo hotel de la recepción</p>
+                <a class="btn" href="https://maps.app.goo.gl/8ySvzNhiZj94DKgK8" target="_blank" rel="noopener">Cómo llegar</a>
             </section>
 
-            <!-- CEREMONIA Y RECEPCIÓN + MAPA -->
+            <!-- RECEPCIÓN + MAPA -->
             <section class="papel rv">
-                <p class="tit">Ceremonia y recepción</p>
+                <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+                <p class="tit">Recepción</p>
                 <img class="foto" src="img/hyatt-acuarela.webp?v=1" alt="Acuarela del hotel Hyatt Centric, Santo Domingo, al atardecer" loading="lazy">
-                <div class="mapa"><iframe src="https://www.google.com/maps?q=Hyatt+Centric+Santo+Domingo,+Piantini&z=16&output=embed" title="Mapa del Hyatt Centric Santo Domingo: se puede mover y acercar" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-                <p class="hora">6:30 p.m. · 7:30 p.m.</p>
+                <div class="mapa"><iframe src="https://maps.google.com/maps?q=Hyatt%20Centric%20Santo%20Domingo%2C%20Piantini&amp;t=m&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed" title="Mapa del Hyatt Centric Santo Domingo: se puede mover y acercar" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+                <p class="hora">7:30 p.m.</p>
                 <p class="lugar">Hyatt Centric Santo Domingo</p>
                 <p class="dir">Piantini, Santo Domingo</p>
                 <a class="btn" href="https://maps.app.goo.gl/8ySvzNhiZj94DKgK8" target="_blank" rel="noopener">Cómo llegar</a>
@@ -220,8 +225,8 @@
         <footer class="pie"><p>Yajaira &amp; David</p><p>20 · 03 · 2027</p></footer>
     </main>
 
-    <script src="boda.js?v=2" defer></script>
-    <script src="efectos.js?v=2" defer></script>
+    <script src="boda.js?v=3" defer></script>
+    <script src="efectos.js?v=3" defer></script>
     <script src="regalo-modal.js?v=10" defer></script>
     <script src="https://invitavale.com/Administraci-n/assets/invitavale-rsvp.js" defer></script>
 </body>

@@ -34,8 +34,17 @@
             musica(true);
             if (quieto) { capa.remove(); entrar(); return; }
             capa.classList.add('abre');
-            setTimeout(function () { entrar(); capa.classList.add('se-va'); }, 1700);
-            setTimeout(function () { capa.remove(); }, 2700);
+            setTimeout(function () {                                         // entra a la tarjeta como un zoom
+                const sb = $('sobre'), cr = $('sbCarta').getBoundingClientRect(), r = sb.getBoundingClientRect();
+                const k = Math.max(innerWidth / cr.width, innerHeight / cr.height) * 1.08;
+                const ox = cr.left + cr.width / 2 - r.left, oy = cr.top + cr.height / 2 - r.top;
+                sb.classList.add('zoom');
+                sb.style.transformOrigin = ox + 'px ' + oy + 'px';
+                sb.animate([{ transform: 'none' }, { transform: 'translate(' + (innerWidth / 2 - (r.left + ox)) + 'px,' + (innerHeight / 2 - (r.top + oy)) + 'px) scale(' + k.toFixed(3) + ')' }],
+                    { duration: 1600, easing: 'cubic-bezier(.55,0,.25,1)', fill: 'forwards' });
+            }, 4100);
+            setTimeout(function () { entrar(); capa.classList.add('se-va'); }, 5400);
+            setTimeout(function () { capa.remove(); }, 6400);
         };
         capa.addEventListener('click', abrir);
         capa.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(); } });

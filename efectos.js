@@ -140,6 +140,10 @@
             const dt = Math.min(2.5, (t - antes) / 16.7); antes = t;
             if (document.hidden) return;
             c.setTransform(D, 0, 0, D, 0, 0); c.clearRect(0, 0, W, H);
+            const cont = cv.parentNode && cv.parentNode.getBoundingClientRect ? cv.parentNode.getBoundingClientRect().top : 0;   // nada sobre la portada
+            const tope = Math.max(0, Math.round(cont));
+            if (tope !== cv._t) { cv._t = tope; cv.style.clipPath = 'inset(' + tope + 'px 0 0 0)'; }
+            if (tope >= H) return;
             const cerca = dedo && t - dedo.t < 500 ? dedo : null;
             P.forEach(function (p) {
                 p.f += .018 * dt; p.b += .03 * dt;
