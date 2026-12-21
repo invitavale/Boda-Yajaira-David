@@ -96,3 +96,6 @@
 /* Cerrado: que el forro no se asome por el borde de arriba */
 .pc:not(.abre) .pc-fondo { clip-path: inset(2% .5% .5% .5%); }
 .pc.abre .pc-fondo { clip-path: inset(0); transition: clip-path .1s linear 1.12s; }
+
+/* Las piezas del sobre no deben tapar el botón "Confirmar aquí" */
+.sobre-abierto > .pc-rev-fija, .sobre-abierto > .pc-fondo, .sobre-abierto > .pc-frente, .sobre-abierto > .pc-medalla { pointer-events: none; }
