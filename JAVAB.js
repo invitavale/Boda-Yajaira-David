@@ -45,13 +45,23 @@ function setupIntroEnvelope() {
         abierto = true;
         startMusic();                                                         // con el toque, para que suene en iPhone
         const quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (!quieto) capa.classList.add('abre');
-        setTimeout(function () {
-            document.body.classList.remove('intro-activa');
+        const destino = document.getElementById('sobrePortada');
+        function mostrar() {
             enterInvitation();
-            capa.classList.add('se-va');
-            setTimeout(function () { capa.remove(); document.documentElement.style.overflow = ''; }, 1200);
-        }, quieto ? 100 : 4600);
+            capa.classList.add('se-va');                                      // se funde el fondo; el sobre se queda quieto
+            setTimeout(function () {
+                document.body.classList.remove('intro-activa');               // entra la cala
+                capa.remove();
+                document.documentElement.style.overflow = '';
+            }, 1350);
+        }
+        if (quieto || !destino || !sobre.animate) { capa.classList.add('se-va'); mostrar(); return; }
+        const m = sobre.getBoundingClientRect(), d = destino.getBoundingClientRect();
+        capa.classList.add('abre');
+        // viaja hasta el sitio exacto del sobre de la portada
+        sobre.animate([{ transform: 'none' }, { transform: 'translate(' + (d.left - m.left) + 'px,' + (d.top - m.top) + 'px) scale(' + (d.width / m.width) + ')' }],
+            { duration: 1300, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'forwards' });
+        setTimeout(mostrar, 3300);
     }
     capa.addEventListener('click', abrir);
     capa.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(); } });

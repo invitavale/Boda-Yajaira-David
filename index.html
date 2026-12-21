@@ -32,19 +32,21 @@
     <link rel="stylesheet" href="estilo.css?v=31">
     <link rel="stylesheet" href="musgo.css?v=5">
     <link rel="stylesheet" href="colonial.css?v=6">
-    <link rel="stylesheet" href="portada.css?v=1">
+    <link rel="stylesheet" href="portada.css?v=2">
     <link rel="stylesheet" href="regalo-modal.css?v=10">
 </head>
 <body data-version="colonial" class="intro-activa" data-iv-evento="boda-yajaira-david" data-iv-fecha="2027-03-20T18:30:00-04:00">
 
     <!-- ===== PORTADA DE ENTRADA: sobre crema que se abre al tocar (portada.css) ===== -->
     <div id="introCover" class="pc" role="button" aria-label="Toca para abrir la invitación">
+        <div class="pc-bg"></div>
         <div class="pc-escena">
             <div class="pc-sobre" id="pcSobre">
                 <div class="pc-fondo"><img src="img/sobre-cr-fondo.webp?v=1" alt=""></div>
                 <div class="pc-luz"></div>
-                <div class="pc-carril"><img class="pc-carta" src="img/arco-zc.webp?v=2" alt="" style="width:80%"></div>
+                <div class="pc-carril"><img class="pc-carta" src="img/arco-zc.webp?v=2" alt=""></div>
                 <div class="pc-frente"><img src="img/sobre-cr-frente.webp?v=1" alt=""></div>
+                <div class="pc-medalla"><img src="img/medalla-yd.webp?v=1" alt="Y&amp;D, 20 de marzo de 2027"></div>
                 <div class="pc-solapa">
                     <div class="pc-sol-rev"><img src="img/sobre-cr-reverso.webp?v=1" alt=""></div>
                     <div class="pc-sol-cara">
@@ -72,7 +74,6 @@
             </div></div>
             <p class="pc-toca">Toca para abrir<br>la invitación</p>
         </div>
-        <div class="pc-final"></div>
     </div>
 
     <!-- Reproductor de música (se mantiene) -->
@@ -91,7 +92,14 @@
             <h2 class="p-nombres rv"><span class="ini">Y</span>ajaira <span class="amp">&amp;</span> <span class="ini">D</span>avid</h2>
             <div class="arco-wrap" id="arcoPortada">
                 <img class="m-deco m-cala" src="img/m-cala-marfil.webp?v=1" alt="" aria-hidden="true">
-                <img class="arco-v" src="img/arco-zc.webp?v=2" alt="Ilustración de la Zona Colonial con garita, palmeras e iglesia dentro de un sobre verde en arco con sello dorado">
+                <!-- Mismo sobre crema de la entrada, ya abierto, con la Zona Colonial saliendo -->
+                <div class="pc-sobre sobre-abierto" id="sobrePortada">
+                    <div class="pc-rev-fija"><img src="img/sobre-cr-reverso.webp?v=1" alt=""></div>
+                    <div class="pc-fondo"><img src="img/sobre-cr-fondo.webp?v=1" alt=""></div>
+                    <div class="pc-carril"><img class="pc-carta" src="img/arco-zc.webp?v=2" alt="Ilustración de la Zona Colonial con garita, palmeras e iglesia saliendo de un sobre crema con forro verde"></div>
+                    <div class="pc-frente"><img src="img/sobre-cr-frente.webp?v=1" alt=""></div>
+                    <div class="pc-medalla"><img src="img/medalla-yd.webp?v=1" alt="Y&amp;D, 20 de marzo de 2027"></div>
+                </div>
             </div>
         </section>
 
@@ -249,14 +257,18 @@
         <!-- 10. CONFIRMAR ASISTENCIA (arco con tarjeta encima) -->
         <section class="sec sec-asistencia">
             <div class="rsvp-arco rv">
-                <img class="arco-rsvp" src="img/arco-zc.webp?v=2" alt="" aria-hidden="true">
-                <div class="papel papel-rsvp" id="papelRsvp">
+                <div class="pc-sobre sobre-abierto">
+                    <div class="pc-rev-fija"><img src="img/sobre-cr-reverso.webp?v=1" alt=""></div>
+                    <div class="pc-fondo"><img src="img/sobre-cr-fondo.webp?v=1" alt=""></div>
+                    <div class="papel papel-rsvp" id="papelRsvp">
                     <p class="tit-caps">Confirmar asistencia</p>
                     <!-- EDITAR: fecha límite para confirmar -->
                     <p class="r-texto">Agradecemos que confirmes tu asistencia lo antes posible</p>
                     <button class="btn-borde" type="button" id="abrirRsvp">Confirmar aquí</button>
                 </div>
-                <img class="arco-rsvp-frente" src="img/arco-jm-frente.webp" alt="" aria-hidden="true">
+                    <div class="pc-frente"><img src="img/sobre-cr-frente.webp?v=1" alt=""></div>
+                    <div class="pc-medalla"><img src="img/medalla-yd.webp?v=1" alt="Y&amp;D, 20 de marzo de 2027"></div>
+                </div>
             </div>
         </section>
 
@@ -276,7 +288,7 @@
 
     <div id="toast" class="toast" role="status"></div>
 
-    <script src="JAVAB.js?v=48" defer></script>
+    <script src="JAVAB.js?v=49" defer></script>
     <script src="regalo-modal.js?v=10" defer></script>
     <script src="https://invitavale.com/Administraci-n/assets/invitavale-rsvp.js" defer></script>
 </body>
