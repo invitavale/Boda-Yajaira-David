@@ -1,0 +1,53 @@
+/* =========================================================
+   EFECTOS INTERACTIVOS (con efectos.js). Se carga al final.
+   Todo depende de la clase .fx: si el JS no corre o el teléfono
+   pide menos movimiento, la invitación se ve normal.
+   ========================================================= */
+
+/* ---------- Entrada: capas con profundidad que siguen el dedo / el mouse ---------- */
+.fx .pc-bg { scale: 1.07; translate: calc(var(--px, 0) * -9px) calc(var(--py, 0) * -9px); }
+.fx .pc-calas { translate: calc(var(--px, 0) * 15px) calc(var(--py, 0) * 11px); }
+.fx .pc-tarjeta { translate: calc(var(--px, 0) * 8px) calc(var(--py, 0) * 7px); transform: perspective(900px) rotateY(calc(var(--px, 0) * 7deg)) rotateX(calc(var(--py, 0) * -6deg)); }
+.pc-onda { position: absolute; left: 50%; top: 50%; width: 100%; aspect-ratio: 1; margin: -50% 0 0 -50%; border-radius: 50%; border: 1.5px solid rgba(196,150,60,.75); pointer-events: none; animation: fx-onda 2.6s ease-out infinite; }
+.pc-onda + .pc-onda { animation-delay: 1.3s; }
+.pc.abre .pc-onda { display: none; }
+@keyframes fx-onda { 0% { transform: scale(.9); opacity: .9; } 100% { transform: scale(1.75); opacity: 0; } }
+
+/* ---------- Pétalos y destellos ---------- */
+#fxPetalos { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.fx .sec-faltan, .fx .pie, .fx .content > .m-esquina { z-index: 2; }
+.fx-chispa { position: fixed; z-index: 9000; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: radial-gradient(circle, #FFF1C4 15%, #D9A93F 55%, rgba(217,169,63,0) 75%); pointer-events: none; }
+
+/* ---------- Bloques: giran y se acomodan con el scroll (el JS mueve transform) ---------- */
+.fx .papel.rv, .fx .verde.rv { transition: opacity .7s ease; will-change: transform; }
+.fx .papel.rv.is-visible, .fx .verde.rv.is-visible { transform: var(--fx, none); }
+.fx .papel.rv, .fx .verde.rv { transform: var(--fx, none); }
+
+/* El contenido de cada bloque entra en cascada */
+.fx .papel.rv > *, .fx .verde.rv > * { opacity: 0; translate: 0 18px; transition: opacity .8s ease, translate .9s cubic-bezier(.2,.7,.2,1); transition-delay: calc(.12s + var(--n, 0) * .1s); }
+.fx .papel.rv.is-visible > *, .fx .verde.rv.is-visible > * { opacity: 1; translate: 0 0; }
+
+/* ---------- Sobres: la tapa se mueve con el scroll ---------- */
+.fx .sobre-abierto .pc-rev-fija { transform-origin: 50% 100%; transform: perspective(900px) rotateX(var(--tapa, 0deg)); }
+.fx .rsvp-arco.rv, .fx .rsvp-arco.rv.is-visible { transform: none; transition: opacity .8s ease; }
+.fx .rsvp-arco .papel-rsvp, .fx .rsvp-arco.is-visible .papel-rsvp { transform: translateY(var(--hoja, 0%)); transition: none; }
+
+/* ---------- Itinerario: la línea dorada baja con el scroll y enciende cada momento ---------- */
+.fx .timeline::after { content: ''; position: absolute; left: 50%; top: 8px; bottom: 8px; width: 2px; margin-left: -.5px; border-radius: 2px; background: linear-gradient(#F3DFA6, #D9B25C); box-shadow: 0 0 7px rgba(243,214,140,.75); transform: scaleY(var(--t, 0)); transform-origin: 50% 0; }
+.fx .timeline .t-dot { z-index: 1; transition: background .5s ease, border-color .5s ease, box-shadow .5s ease, scale .5s cubic-bezier(.3,1.8,.5,1); }
+.fx .timeline .t-ico, .fx .timeline .t-txt { opacity: .4; transition: opacity .6s ease, translate .7s cubic-bezier(.2,.7,.2,1); }
+.fx .timeline .t-ico-izq .t-ico, .fx .timeline .t-ico-der .t-txt { translate: -10px 0; }
+.fx .timeline .t-ico-izq .t-txt, .fx .timeline .t-ico-der .t-ico { translate: 10px 0; }
+.fx .timeline .t-ico svg { transition: stroke .6s ease, scale .6s cubic-bezier(.3,1.7,.5,1); }
+.fx .timeline li.on .t-ico, .fx .timeline li.on .t-txt { opacity: 1; translate: 0 0; }
+.fx .timeline li.on .t-ico svg { stroke: #F3DDA0; scale: 1.1; }
+.fx .timeline li.on .t-dot { background: #F0CF85; border-color: #FFF3CF; scale: 1.45; box-shadow: 0 0 9px rgba(245,214,130,.9); }
+
+/* ---------- Detalles vivos ---------- */
+.fx .papel-fecha.is-visible .c-boda { animation: fx-latido 1.7s ease-in-out 1.4s infinite; }
+@keyframes fx-latido { 0%,100% { scale: 1; } 15% { scale: 1.2; } 30% { scale: 1; } 45% { scale: 1.12; } 60% { scale: 1; } }
+.fx .btn-borde, .fx .etiqueta, .fx .c-num, .fx .music-button { transition: scale .25s cubic-bezier(.3,1.7,.5,1), box-shadow .25s ease; }
+.fx .btn-borde:active, .fx .etiqueta:active, .fx .c-num:active, .fx .music-button:active { scale: .92; }
+.fx .btn-borde { position: relative; overflow: hidden; }
+.fx .btn-borde::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(226,186,98,.45), transparent); transform: skewX(-18deg); animation: fx-brillo 4.2s ease-in-out infinite; pointer-events: none; }
+@keyframes fx-brillo { 0%, 55% { left: -60%; } 90%, 100% { left: 130%; } }
