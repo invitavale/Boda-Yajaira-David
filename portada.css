@@ -20,7 +20,7 @@
 .pc-frente { z-index: 4; }
 .pc-frente img { filter: drop-shadow(0 -2px 3px rgba(40,38,20,.35)); }
 .pc-carril { z-index: 3; left: 0; right: 0; bottom: 1%; height: 215%; overflow: hidden; pointer-events: none; }
-.pc-carril .pc-carta { position: absolute; left: 5.5%; width: 89%; top: 75%; }
+.pc-carril .pc-carta { position: absolute; left: 5.5%; width: 89%; top: 75%; filter: drop-shadow(0 0 calc(.9 * var(--u)) rgba(25,28,10,.55)); }
 .pc-medalla { z-index: 4; left: 40.2%; top: 34.6%; width: 19.6%; filter: drop-shadow(0 calc(.6 * var(--u)) calc(.7 * var(--u)) rgba(50,45,20,.45)); }
 .pc-rev-fija { left: 0; top: -70.5%; width: 100%; z-index: 1; }
 .pc-luz { z-index: 2; left: 50%; top: 40%; width: 150%; aspect-ratio: 1; margin-left: -75%; margin-top: -75%; opacity: 0; transform: scale(.25); pointer-events: none;
@@ -81,7 +81,7 @@
 }
 
 /* --- Al abrirse, el sobre viaja a su sitio en la portada y se queda ahí: solo se funde el fondo --- */
-:root { --sube: -57%; }
+:root { --sube: -88%; }
 .pc-bg { transition: opacity 1.3s ease; }
 .pc.se-va { pointer-events: none; }
 .pc.se-va .pc-bg { opacity: 0; }
