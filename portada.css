@@ -1,7 +1,7 @@
 /* =========================================================
    PORTADA DE ENTRADA — sobre crema con sello Y&D, calas y
-   tarjeta de encaje. Al tocar: el sobre se abre, sale la luz y
-   sube la Zona Colonial; luego se ve la invitación.
+   tarjeta de encaje. Al tocar: el sobre se abre y se ve la Zona
+   Colonial pegada como forro; luego se ve la invitación.
    Medidas en --u (1% del ancho de la escena, base 941 x 1672).
    ========================================================= */
 .pc { position: fixed; inset: 0; z-index: 6000; overflow: hidden; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; font-variant-numeric: lining-nums;
@@ -19,17 +19,15 @@
 .pc-fondo { z-index: 1; }
 .pc-frente { z-index: 4; }
 .pc-frente img { filter: drop-shadow(0 -2px 3px rgba(40,38,20,.35)); }
-.pc-carril { z-index: 3; left: 0; right: 0; bottom: 1%; height: 215%; overflow: hidden; pointer-events: none; }
-.pc-carril .pc-carta { position: absolute; left: 5.5%; width: 89%; top: 75%; filter: drop-shadow(0 0 calc(.9 * var(--u)) rgba(25,28,10,.55)); }
 .pc-medalla { z-index: 4; left: 40.2%; top: 34.6%; width: 19.6%; filter: drop-shadow(0 calc(.6 * var(--u)) calc(.7 * var(--u)) rgba(50,45,20,.45)); }
-.pc-rev-fija { left: 0; top: -70.5%; width: 100%; z-index: 1; }
+.pc-rev-fija { left: 0; top: -76.98%; width: 100%; z-index: 1; }
 .pc-luz { z-index: 2; left: 50%; top: 40%; width: 150%; aspect-ratio: 1; margin-left: -75%; margin-top: -75%; opacity: 0; transform: scale(.25); pointer-events: none;
     background: radial-gradient(circle, rgba(255,252,232,.98) 0, rgba(255,233,170,.8) 16%, rgba(250,214,130,.35) 38%, rgba(250,214,130,0) 66%); }
 .pc-solapa { z-index: 5; left: 0; top: 0; width: 100%; aspect-ratio: 752 / 392; transform-origin: 50% 0; transform: perspective(calc(220 * var(--u))) rotateX(0deg); -webkit-transform-style: preserve-3d; transform-style: preserve-3d; }
 .pc-solapa > * { position: absolute; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 .pc-sol-cara { inset: 0; }
 .pc-sol-cara > img { filter: drop-shadow(0 calc(.5 * var(--u)) calc(.6 * var(--u)) rgba(70,62,40,.45)); }
-.pc-sol-rev { inset: 0; transform: rotateX(180deg); }
+.pc-sol-rev { left: 0; top: 0; width: 100%; aspect-ratio: 752 / 428; transform: rotateX(180deg); }
 .pc-sello { position: absolute; left: 50%; top: 95%; width: 25%; margin: -12% 0 0 -12.5%; filter: drop-shadow(0 calc(.7 * var(--u)) calc(.7 * var(--u)) rgba(70,48,8,.5)); animation: pc-latido 2.4s ease-in-out infinite; }
 @keyframes pc-latido { 50% { transform: scale(1.05); } }
 
@@ -72,8 +70,6 @@
 }
 .pc.abre .pc-luz { animation: pc-luz 2.6s ease-out 1.35s both; }
 @keyframes pc-luz { 0% { opacity: 0; transform: scale(.25); } 40% { opacity: 1; } 75% { opacity: .75; transform: scale(1.1); } 100% { opacity: 0; transform: scale(1.15); } }
-.pc.abre .pc-carta { animation: pc-sube 1.7s cubic-bezier(.3,.1,.2,1) 1.9s both; }
-@keyframes pc-sube { from { transform: translateY(0); } to { transform: translateY(var(--sube)); } }
 .pc.abre @keyframes pc-final { to { opacity: 1; } }
 
 @media (prefers-reduced-motion: reduce) {
@@ -81,20 +77,18 @@
 }
 
 /* --- Al abrirse, el sobre viaja a su sitio en la portada y se queda ahí: solo se funde el fondo --- */
-:root { --sube: -88%; }
 .pc-bg { transition: opacity 1.3s ease; }
 .pc.se-va { pointer-events: none; }
 .pc.se-va .pc-bg { opacity: 0; }
 
 /* ---------- El mismo sobre, abierto, dentro de la invitación ---------- */
-.musgo .arco-wrap { --w: min(83vw, 382px); --u: calc(var(--w) / 69); width: var(--w); padding-top: calc(var(--w) * .535); }
+.musgo .arco-wrap { --w: min(83vw, 382px); --u: calc(var(--w) / 69); width: var(--w); padding-top: calc(var(--w) * .585); }
 .intro-activa .arco-wrap { opacity: 1; }
 .pc-sobre.sobre-abierto { position: relative; left: 0; top: 0; width: 100%; z-index: 2; }
-.sobre-abierto .pc-carta { transform: translateY(var(--sube)); }
 .musgo .m-cala { transition: opacity 1s ease; }
 .intro-activa .m-cala { opacity: 0; }
 .musgo .m-cala { right: -9%; bottom: -30%; }
 
 /* Confirmación: el mismo sobre con la hoja saliendo */
-.musgo .rsvp-arco { --w: min(83vw, 382px); --u: calc(var(--w) / 69); width: var(--w); padding-top: calc(var(--w) * .56); }
+.musgo .rsvp-arco { --w: min(83vw, 382px); --u: calc(var(--w) / 69); width: var(--w); padding-top: calc(var(--w) * .6); }
 .rsvp-arco .papel-rsvp, .rsvp-arco .papel-rsvp:first-child { position: absolute; z-index: 3; left: 11%; right: 11%; width: auto; top: auto; bottom: 48%; margin: 0; padding: .3rem .1rem calc(var(--w) * .2); }

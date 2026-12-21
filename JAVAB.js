@@ -12,7 +12,7 @@ const UBICACIONES = {
 
 let isPlaying = false;
 
-// ---------- Entrada: al tocar, el sobre crema se abre, sube la Zona Colonial y se ve la invitación ----------
+// ---------- Entrada: al tocar, el sobre crema se abre, se ve el forro de la Zona Colonial y se ve la invitación ----------
 function setupIntroEnvelope() {
     const capa = document.getElementById('introCover');
     if (!capa) { document.body.classList.remove('intro-activa'); enterInvitation(); return; }
@@ -61,7 +61,7 @@ function setupIntroEnvelope() {
         // viaja hasta el sitio exacto del sobre de la portada
         sobre.animate([{ transform: 'none' }, { transform: 'translate(' + (d.left - m.left) + 'px,' + (d.top - m.top) + 'px) scale(' + (d.width / m.width) + ')' }],
             { duration: 1300, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'forwards' });
-        setTimeout(mostrar, 3300);
+        setTimeout(mostrar, 2900);
     }
     capa.addEventListener('click', abrir);
     capa.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(); } });
