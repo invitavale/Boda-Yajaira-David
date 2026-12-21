@@ -35,9 +35,11 @@
             if (quieto) { capa.remove(); entrar(); return; }
             capa.classList.add('abre');
             setTimeout(function () {                                         // la imagen de la tarjeta crece hasta ser la portada
-                const img = document.querySelector('.sb-carta-img'), r = img.getBoundingClientRect();
+                const e = $('sobre').getBoundingClientRect();          // el forro: desde la tapa abierta hasta el fondo del sobre
+                const r = { left: e.left, top: e.top - e.height * 647 / 1059, width: e.width, height: e.height * 1706 / 1059 };
                 const p = document.createElement('div'); p.className = 'sb-portal';
-                p.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;border-radius:4px';
+                p.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;border-radius:4px;opacity:0';
+                p.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, fill: 'forwards' });
                 capa.appendChild(p);
                 $('sobre').classList.add('zoom');
                 const W = innerWidth, H = innerHeight;
@@ -49,7 +51,7 @@
                     entrar();
                     capa.remove();
                 };
-            }, 4000);
+            }, 3300);
 
         };
         capa.addEventListener('click', abrir);

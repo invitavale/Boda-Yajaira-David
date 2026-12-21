@@ -24,17 +24,10 @@ button { font: inherit; color: inherit; }
 .sb-interior { inset: 0; z-index: 1; }
 .sb-frente { inset: 0; z-index: 3; }
 .sb { container-type: inline-size; }
-.sb-carril { left: 0; right: 0; bottom: 0; height: 320%; z-index: 2; overflow: hidden; pointer-events: none; }
-.sb-carta { position: absolute; left: 18%; width: 64%; opacity: 0; bottom: 3%; height: 28%; background: #FFFDF9; border-radius: 1.2cqw; padding: 1.6cqw; box-shadow: 0 -1cqw 3cqw rgba(70,50,20,.25); text-align: center; color: #fff; overflow: hidden; }
-.sb-carta-img { position: absolute; inset: 1.6cqw; border-radius: .6cqw; background: url('img/portada-zc.jpg?v=1') center 38% / cover; }
-.sb-carta-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(35,25,10,.12), rgba(35,25,10,.45)); border-radius: inherit; }
-.sb-carta p, .sb-carta small { position: relative; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
-.sb-carta p { margin-top: 8cqw; font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 5.4cqw; line-height: 1; }
-.sb-carta p span { color: var(--oro-cl); }
-.sb-carta small { display: block; margin-top: 1.5cqw; font-family: var(--caps); letter-spacing: .3em; font-size: 2.6cqw; }
 .sb-tapa { left: 0; top: 0; width: 100%; height: 61.1%; z-index: 5; transform-origin: 50% 0; transform: perspective(1400px) rotateX(0deg); transform-style: preserve-3d; }
 .sb-tapa > div { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .sb-tapa-rev { transform: rotateX(180deg); }
+.sb-tapa > .sb-tapa-rev { bottom: -.5%; }
 .sb-cinta { left: .2%; top: 47.1%; width: 99.1%; height: 52.9%; z-index: 6; transition: opacity .55s ease .2s, transform .7s cubic-bezier(.4,0,.6,1) .15s; }
 .pc-sello { left: 39.3%; top: 47.2%; width: 20.5%; aspect-ratio: 1; z-index: 7; transition: transform .5s cubic-bezier(.3,1.6,.5,1), opacity .4s ease .25s; }
 .pc-sello img { position: relative; z-index: 1; animation: sb-late 2.4s ease-in-out infinite; }
@@ -44,12 +37,9 @@ button { font: inherit; color: inherit; }
 @keyframes sb-pulso { 50% { opacity: .55; } }
 .abre .sb-toca { opacity: 0; animation: none; }
 .abre .pc-sello { transform: scale(1.08); }
-.abre .sb-carta { opacity: 1; transition: opacity .3s ease 1.3s; animation: sb-carta 1.6s cubic-bezier(.3,.1,.2,1) 2.3s forwards; }
-@keyframes sb-carta { to { transform: translateY(-62%); } }
+.abre @keyframes sb-carta { to { transform: translateY(-62%); } }
 .sb.zoom .sb-tapa, .sb.zoom .sb-frente, .sb.zoom .sb-cinta, .sb.zoom .pc-sello, .sb.zoom .sb-interior { transition: opacity .7s ease; opacity: 0; }
-.sb.zoom .sb-carril { overflow: visible; }
-.sb.zoom .sb-carta p, .sb.zoom .sb-carta small { transition: opacity .5s ease; opacity: 0; }
-.abre .pc-sello img { animation: none; }
+.sb.zoom .sb.zoom .abre .pc-sello img { animation: none; }
 .abre .sb-tapa { animation: sb-abre 2.2s cubic-bezier(.45,0,.25,1) .3s forwards; }
 @keyframes sb-abre { 0% { transform: perspective(1400px) rotateX(0deg); z-index: 5; } 49% { z-index: 5; } 50% { z-index: 0; } 100% { transform: perspective(1400px) rotateX(180deg); z-index: 0; } }
 
@@ -203,7 +193,16 @@ fieldset.campo { border: 0; margin: 0; padding: 0; min-width: 0; }
 .sb-portal { position: fixed; z-index: 9500; overflow: hidden; pointer-events: none; background: url('img/portada-zc.jpg?v=1') center 35% / cover no-repeat; }
 .sb-portal::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(35,25,10,.18), rgba(35,25,10,.38) 45%, rgba(35,25,10,.5)); opacity: 0; transition: opacity 1.4s ease; }
 .sb-portal.full::after { opacity: 1; }
-.sb.zoom { transition: transform 1.6s cubic-bezier(.55,0,.25,1), opacity .9s ease .4s; transform: scale(1.25); opacity: 0; }
+.sb.zoom { transition: opacity .6s ease; opacity: 0; }
 #introCover.zoom-bg { background: #E9DFD0; transition: background 1s; }
-.sb-bisagra { left: 2%; right: 2.1%; top: -.7%; height: 1.4%; z-index: 1; background: rgb(229,214,199); opacity: 0; }
-.abre .sb-bisagra { opacity: 1; transition: opacity .1s linear 1.45s; }
+
+/* Vestimenta sobre el fondo */
+.vest { text-align: center; margin: 3rem 0 0; position: relative; }
+.vest .v-script { font-size: 2.3rem; margin: 1.6rem 0 .4rem; }
+.vest-img { width: 100%; height: auto; margin: 0 auto; filter: drop-shadow(0 6px 8px rgba(80,60,30,.12)); }
+.v-txt { color: var(--gris); font-size: 1rem; margin-top: .5rem; }
+.novia { margin: 2rem auto 0; padding: 1.4rem 1rem 1.2rem; border-top: 1px solid #E2D6BE; border-bottom: 1px solid #E2D6BE; max-width: 460px; }
+.tonos { list-style: none; padding: 0; margin: 1rem 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .9rem .6rem; }
+.tonos li { width: 4.4rem; font-size: .85rem; color: var(--gris); line-height: 1.2; }
+.tonos i { display: block; width: 2.6rem; height: 2.6rem; margin: 0 auto .35rem; border-radius: 50%; border: 1px solid #D9CBB0; box-shadow: inset 0 -3px 6px rgba(150,120,70,.12), 0 2px 5px rgba(110,90,55,.1); position: relative; }
+.tonos i::after { content: ''; position: absolute; left: 50%; top: 50%; width: 3.1rem; height: 1px; margin-left: -1.55rem; background: rgba(176,141,87,.55); transform: rotate(-45deg); }
