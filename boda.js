@@ -34,8 +34,8 @@
             musica(true);
             if (quieto) { capa.remove(); entrar(); return; }
             capa.classList.add('abre');
-            setTimeout(function () { entrar(); capa.classList.add('se-va'); }, 1900);
-            setTimeout(function () { capa.remove(); }, 2900);
+            setTimeout(function () { entrar(); capa.classList.add('se-va'); }, 1700);
+            setTimeout(function () { capa.remove(); }, 2700);
         };
         capa.addEventListener('click', abrir);
         capa.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(); } });
