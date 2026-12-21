@@ -12,51 +12,50 @@ const UBICACIONES = {
 
 let isPlaying = false;
 
-// ---------- Video de entrada: al tocar se reproduce; al terminar se ve el sobre colonial ----------
-function setupIntroVideo(alTerminar) {
-    const capa = document.getElementById('videoOverlay');
-    if (!capa) { alTerminar(); return; }
-    const video = document.getElementById('introVideo');
-    let empezo = false, termino = false;
-
-    function terminar() {
-        if (termino) return;
-        termino = true;
-        capa.classList.add('is-leaving');                                      // el destello dorado se funde con el sobre
-        setTimeout(function () { capa.remove(); }, 1200);
-        alTerminar();
-    }
-    function play() {
-        if (empezo) return;
-        empezo = true;
-        capa.classList.add('is-playing');
-        const m = document.getElementById('bgMusic');                         // se desbloquea la música con el toque (iPhone)
-        if (m) { m.muted = true; const q = m.play(); if (q && q.then) q.then(function () { m.pause(); m.currentTime = 0; m.muted = false; }).catch(function () { m.muted = false; }); else m.muted = false; }
-        if (!video) { terminar(); return; }
-        video.addEventListener('timeupdate', function () {
-            if (video.duration && video.currentTime >= video.duration - 0.6) terminar();
-        });
-        video.addEventListener('ended', terminar);
-        video.addEventListener('error', terminar);
-        const p = video.play();
-        if (p && p.catch) p.catch(terminar);
-        setTimeout(terminar, 11000);
-    }
-    capa.addEventListener('click', play);
-    capa.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') play(); });
-    capa.tabIndex = 0;
-}
-
-// ---------- Entrada: video y al terminar, directo a la invitación (portada con el sobre colonial) ----------
+// ---------- Entrada: al tocar, el sobre crema se abre, sube la Zona Colonial y se ve la invitación ----------
 function setupIntroEnvelope() {
+    const capa = document.getElementById('introCover');
+    if (!capa) { document.body.classList.remove('intro-activa'); enterInvitation(); return; }
     document.documentElement.style.overflow = 'hidden';
     window.scrollTo(0, 0);
-    setupIntroVideo(function () {
-        startMusic();
-        document.body.classList.remove('intro-activa');
-        enterInvitation();
-        setTimeout(function () { document.documentElement.style.overflow = ''; }, 1200);
-    });
+    const sobre = document.getElementById('pcSobre');
+    for (let i = 0; i < 26; i++) {                                            // destellos dorados
+        const c = document.createElement('i');
+        const ang = Math.PI * (1.08 + 0.84 * Math.random()), r = 22 + 38 * Math.random();
+        c.className = 'pc-chispa';
+        c.style.cssText = '--x:' + (Math.cos(ang) * r).toFixed(1) + ';--y:' + (Math.sin(ang) * r).toFixed(1) +
+            ';--s:' + (0.5 + Math.random()).toFixed(2) + ';--d:' + (1.5 + 1.5 * Math.random()).toFixed(2) + 's';
+        sobre.appendChild(c);
+    }
+    const texto = capa.querySelector('.pc-texto');                            // nombres largos: se achican hasta caber en la tarjeta
+    const persona = capa.querySelector('.pc-texto [data-iv-solo="personal"]');
+    function ajustarNombre() {
+        if (!texto || !persona || persona.hidden) return;
+        for (let t = 1; t >= 0.5; t -= 0.05) {
+            persona.style.setProperty('--aj', t.toFixed(2));
+            if (persona.offsetHeight <= texto.clientHeight * 0.96) break;
+        }
+    }
+    if (persona && 'MutationObserver' in window) new MutationObserver(ajustarNombre).observe(persona, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustarNombre);
+    window.addEventListener('resize', ajustarNombre);
+    let abierto = false;
+    function abrir() {
+        if (abierto) return;
+        abierto = true;
+        startMusic();                                                         // con el toque, para que suene en iPhone
+        const quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!quieto) capa.classList.add('abre');
+        setTimeout(function () {
+            document.body.classList.remove('intro-activa');
+            enterInvitation();
+            capa.classList.add('se-va');
+            setTimeout(function () { capa.remove(); document.documentElement.style.overflow = ''; }, 1200);
+        }, quieto ? 100 : 4600);
+    }
+    capa.addEventListener('click', abrir);
+    capa.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(); } });
+    capa.tabIndex = 0;
 }
 
 // ---------- Parallax suave de los adornos al hacer scroll ----------

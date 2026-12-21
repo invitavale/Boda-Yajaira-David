@@ -1,0 +1,82 @@
+/* =========================================================
+   PORTADA DE ENTRADA — sobre crema con sello Y&D, calas y
+   tarjeta de encaje. Al tocar: el sobre se abre, sale la luz y
+   sube la Zona Colonial; luego se ve la invitación.
+   Medidas en --u (1% del ancho de la escena, base 941 x 1672).
+   ========================================================= */
+.pc { position: fixed; inset: 0; z-index: 6000; overflow: hidden; cursor: pointer; outline: none; background: #E4E3D6 url('img/portada-fondo.jpg?v=1') center / cover no-repeat; -webkit-tap-highlight-color: transparent; font-variant-numeric: lining-nums;
+      --u: calc(min(100vw, 56.28vh) / 100); }
+@supports (height: 1svh) { .pc { --u: calc(min(100vw, 56.28svh) / 100); } }
+.pc [hidden] { display: none !important; }
+.pc img { display: block; width: 100%; height: auto; }
+.pc-escena { position: absolute; left: 50%; top: 50%; width: calc(100 * var(--u)); height: calc(177.7 * var(--u)); margin: calc(-88.85 * var(--u)) 0 0 calc(-50 * var(--u)); }
+
+/* Sobre */
+.pc-sobre { position: absolute; z-index: 1; left: 3.6%; top: 27.8%; width: 69%; aspect-ratio: 752 / 556; transition: transform 1.3s cubic-bezier(.5,0,.2,1); filter: drop-shadow(0 calc(1.6 * var(--u)) calc(2 * var(--u)) rgba(84,80,58,.42)); }
+.pc-sobre > * { position: absolute; }
+.pc-fondo, .pc-frente { inset: 0; }
+.pc-fondo { z-index: 1; }
+.pc-frente { z-index: 4; }
+.pc-frente img { filter: drop-shadow(0 -2px 3px rgba(40,38,20,.35)); }
+.pc-carril { z-index: 3; left: 0; right: 0; bottom: 1%; height: 215%; overflow: hidden; pointer-events: none; }
+.pc-carta { position: absolute; left: 10%; width: 80%; top: 75%; }
+.pc-luz { z-index: 2; left: 50%; top: 40%; width: 150%; aspect-ratio: 1; margin-left: -75%; margin-top: -75%; opacity: 0; transform: scale(.25); pointer-events: none;
+    background: radial-gradient(circle, rgba(255,252,232,.98) 0, rgba(255,233,170,.8) 16%, rgba(250,214,130,.35) 38%, rgba(250,214,130,0) 66%); }
+.pc-solapa { z-index: 5; left: 0; top: 0; width: 100%; aspect-ratio: 752 / 392; transform-origin: 50% 0; transform: perspective(calc(220 * var(--u))) rotateX(0deg); -webkit-transform-style: preserve-3d; transform-style: preserve-3d; }
+.pc-solapa > * { position: absolute; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.pc-sol-cara { inset: 0; }
+.pc-sol-cara > img { filter: drop-shadow(0 calc(.5 * var(--u)) calc(.6 * var(--u)) rgba(70,62,40,.45)); }
+.pc-sol-rev { inset: 0; transform: rotateX(180deg); }
+.pc-sello { position: absolute; left: 50%; top: 95%; width: 25%; margin: -12% 0 0 -12.5%; filter: drop-shadow(0 calc(.7 * var(--u)) calc(.7 * var(--u)) rgba(70,48,8,.5)); animation: pc-latido 2.4s ease-in-out infinite; }
+@keyframes pc-latido { 50% { transform: scale(1.05); } }
+
+/* Calas y tarjeta de encaje */
+.pc-calas { position: absolute; z-index: 2; left: 49%; top: 18.4%; width: 48.5%; transform-origin: 45% 100%; animation: pc-viento 6s ease-in-out infinite; filter: drop-shadow(0 calc(1 * var(--u)) calc(1.2 * var(--u)) rgba(70,70,45,.4)); }
+@keyframes pc-viento { 0%,100% { transform: rotate(-.8deg); } 50% { transform: rotate(1deg); } }
+.pc-adorno { position: absolute; inset: 0; transition: transform 1.2s cubic-bezier(.5,0,.6,1), opacity .9s ease .15s; pointer-events: none; }
+.pc-a-calas { z-index: 2; }
+.pc-a-tarjeta { z-index: 3; }
+.pc-tarjeta { position: absolute; left: 40.8%; top: 42.8%; width: 57%; aspect-ratio: 580 / 700; filter: drop-shadow(0 calc(1.2 * var(--u)) calc(1.4 * var(--u)) rgba(80,76,52,.4)); }
+.pc-tarjeta > img { position: absolute; inset: 0; }
+.pc-texto { position: absolute; left: 15%; right: 15%; top: 24.5%; bottom: 24%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #2E2E2A; }
+.pc-texto > div { width: 100%; }
+.pc-nombres { font-family: var(--names); font-size: calc(9.6 * var(--u)); line-height: .98; color: #3D4726; }
+.pc-nombres span { display: block; font-size: .62em; line-height: 1; color: #A97E2E; }
+.pc-fecha { margin-top: calc(1.8 * var(--u)); font-family: var(--caps); font-weight: 600; font-size: calc(3.7 * var(--u)); letter-spacing: .1em; }
+.pc-inv { font-family: var(--names); font-size: calc(6.2 * var(--u) * var(--aj, 1)); line-height: 1.05; color: #3D4726; overflow-wrap: anywhere; }
+.pc-peq { font-family: var(--caps); font-weight: 600; font-size: calc(3.3 * var(--u)); letter-spacing: .05em; line-height: 1.3; }
+.pc-num { display: inline-block; min-width: calc(9 * var(--u)); margin: calc(.8 * var(--u)) 0; padding: 0 calc(1.5 * var(--u)); font-family: var(--serif); font-weight: 600; font-size: calc(4.8 * var(--u)); line-height: 1.35; border: 1px solid #B0893A; border-radius: calc(1.6 * var(--u)); }
+.pc-toca { position: absolute; z-index: 4; left: 0; right: 0; top: 84%; text-align: center; font-family: var(--caps); font-weight: 600; font-size: max(.95rem, calc(4.1 * var(--u))); letter-spacing: .08em; line-height: 1.35; color: #3D4726; transition: opacity .4s ease; animation: pc-pulso 1.9s ease-in-out infinite; }
+@keyframes pc-pulso { 50% { opacity: .68; } }
+
+/* Destellos y luz final */
+.pc-chispa { z-index: 6; left: 50%; top: 40%; width: calc(1.3 * var(--u)); height: calc(1.3 * var(--u)); border-radius: 50%; background: radial-gradient(circle, #FFFBE6 20%, #F0C765 55%, rgba(240,199,101,0) 72%); opacity: 0; pointer-events: none; }
+.pc.abre .pc-chispa { animation: pc-vuela 1.9s ease-out var(--d) both; }
+@keyframes pc-vuela { 0% { opacity: 0; transform: translate(0,0) scale(.3); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(var(--x) * var(--u)), calc(var(--y) * var(--u))) scale(var(--s)); } }
+.pc-final { position: absolute; inset: 0; z-index: 9; opacity: 0; pointer-events: none; background: radial-gradient(circle at 50% 46%, #FFFDF2 0, #FFF4D2 38%, #F6E6BC 100%); }
+
+/* --- Apertura --- */
+.pc.abre { cursor: default; }
+.pc.abre .pc-toca { opacity: 0; animation: none; }
+.pc.abre .pc-a-tarjeta { transform: translate(14%, 34%) rotate(7deg); opacity: 0; }
+.pc.abre .pc-a-calas { transform: translate(34%, -10%) rotate(9deg); opacity: 0; }
+.pc.abre .pc-sobre { transform: translate(17.2%, 36%) scale(1.2); }
+.pc.abre .pc-sello { animation: none; }
+.pc.abre .pc-solapa { animation: pc-solapa 1.35s cubic-bezier(.5,0,.3,1) .75s both; }
+@keyframes pc-solapa {
+    0% { z-index: 5; transform: perspective(calc(220 * var(--u))) rotateX(0deg); }
+    50% { z-index: 5; }
+    51% { z-index: 1; }
+    100% { z-index: 1; transform: perspective(calc(220 * var(--u))) rotateX(180deg); }
+}
+.pc.abre .pc-luz { animation: pc-luz 2.6s ease-out 1.35s both; }
+@keyframes pc-luz { 0% { opacity: 0; transform: scale(.25); } 40% { opacity: 1; } 100% { opacity: .85; transform: scale(1.1); } }
+.pc.abre .pc-carta { animation: pc-sube 1.7s cubic-bezier(.3,.1,.2,1) 1.9s both; }
+@keyframes pc-sube { from { transform: translateY(0); } to { transform: translateY(-58%); } }
+.pc.abre .pc-final { animation: pc-final .8s ease-in 3.75s both; }
+@keyframes pc-final { to { opacity: 1; } }
+.pc.se-va { opacity: 0; transition: opacity 1.2s ease; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+    .pc-sello, .pc-calas, .pc-toca { animation: none; }
+}
