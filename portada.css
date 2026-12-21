@@ -95,3 +95,4 @@
 
 /* Cerrado: que el forro no se asome por el borde de arriba */
 .pc:not(.abre) .pc-fondo { clip-path: inset(2% .5% .5% .5%); }
+.pc.abre .pc-fondo { clip-path: inset(0); transition: clip-path .1s linear 1.12s; }
