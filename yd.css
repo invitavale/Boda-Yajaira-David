@@ -179,3 +179,16 @@ fieldset.campo { border: 0; margin: 0; padding: 0; min-width: 0; }
 
 /* Cuenta regresiva: verde suave */
 .cuenta-banda { background: #7A8763; }
+/* Mujeres centradas, mismo tamaño de figura que antes */
+.vest-img.vest-mujeres { width: 59%; }
+/* Cartas detrás de las tarjetas: sin tono amarillo */
+.musgo .carta { filter: saturate(.25) brightness(1.02) contrast(1.2) drop-shadow(0 6px 8px rgba(60,50,30,.3)); }
+/* Itinerario: dorado más profundo, menos amarillo */
+.musgo .t-ico svg, .fx .timeline li.on .t-ico svg { stroke: #9C7B45; }
+.musgo .timeline::before { background: #D8CBB2; }
+.fx .timeline::after { background: linear-gradient(#B8955C, #9C7B45); box-shadow: none; }
+.fx .timeline li.on .t-dot, .musgo .t-dot { background: #A8864F; border-color: #E9DCC0; box-shadow: none; }
+html.fx .musgo .timeline::after { background: linear-gradient(#B8955C, #9C7B45); box-shadow: none; }
+html.fx .musgo .timeline li.on .t-ico svg { stroke: #9C7B45; }
+html.fx .musgo .timeline li.on .t-dot { background: #A8864F; border-color: #EFE4CC; box-shadow: 0 0 0 3px rgba(168,134,79,.15); }
+html.fx .musgo .timeline .t-txt { color: var(--negro); }
