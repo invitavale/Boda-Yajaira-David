@@ -12,60 +12,36 @@ const UBICACIONES = {
 
 let isPlaying = false;
 
-// ---------- Entrada: al tocar, el sobre crema se abre, se ve el forro de la Zona Colonial y se ve la invitación ----------
+// ---------- Intro: el sobre verde se abre y entra la portada con la Zona Colonial ----------
 function setupIntroEnvelope() {
-    const capa = document.getElementById('introCover');
-    if (!capa) { document.body.classList.remove('intro-activa'); enterInvitation(); return; }
+    const overlay = document.getElementById('introOverlay');
+    if (!overlay) { document.body.classList.remove('intro-activa'); enterInvitation(); return; }
+    const sobre = document.getElementById('sobre');
+    let opened = false;
     document.documentElement.style.overflow = 'hidden';
     window.scrollTo(0, 0);
-    const sobre = document.getElementById('pcSobre');
-    for (let i = 0; i < 26; i++) {                                            // destellos dorados
-        const c = document.createElement('i');
-        const ang = Math.PI * (1.08 + 0.84 * Math.random()), r = 22 + 38 * Math.random();
-        c.className = 'pc-chispa';
-        c.style.cssText = '--x:' + (Math.cos(ang) * r).toFixed(1) + ';--y:' + (Math.sin(ang) * r).toFixed(1) +
-            ';--s:' + (0.5 + Math.random()).toFixed(2) + ';--d:' + (1.5 + 1.5 * Math.random()).toFixed(2) + 's';
-        sobre.appendChild(c);
-    }
-    const texto = capa.querySelector('.pc-texto');                            // nombres largos: se achican hasta caber en la tarjeta
-    const persona = capa.querySelector('.pc-texto [data-iv-solo="personal"]');
-    function ajustarNombre() {
-        if (!texto || !persona || persona.hidden) return;
-        for (let t = 1; t >= 0.5; t -= 0.05) {
-            persona.style.setProperty('--aj', t.toFixed(2));
-            if (persona.offsetHeight <= texto.clientHeight * 0.96) break;
-        }
-    }
-    if (persona && 'MutationObserver' in window) new MutationObserver(ajustarNombre).observe(persona, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustarNombre);
-    window.addEventListener('resize', ajustarNombre);
-    let abierto = false;
-    function abrir() {
-        if (abierto) return;
-        abierto = true;
-        startMusic();                                                         // con el toque, para que suene en iPhone
-        const quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const destino = document.getElementById('sobrePortada');
-        function mostrar() {
+
+    function open() {
+        if (opened) return;
+        opened = true;
+        startMusic();
+        overlay.classList.add('is-opening');                                   // el sello se rompe y la solapa se abre
+        setTimeout(function () {                                               // el sobre se acerca y entra la portada
+            overlay.classList.add('is-leaving', 'yd-entra');
             enterInvitation();
-            capa.classList.add('se-va');                                      // se funde el fondo; el sobre se queda quieto
-            setTimeout(function () {
-                document.body.classList.remove('intro-activa');               // entra la cala
-                capa.remove();
-                document.documentElement.style.overflow = '';
-            }, 1350);
-        }
-        if (quieto || !destino || !sobre.animate) { capa.classList.add('se-va'); mostrar(); return; }
-        const m = sobre.getBoundingClientRect(), d = destino.getBoundingClientRect();
-        capa.classList.add('abre');
-        // viaja hasta el sitio exacto del sobre de la portada
-        sobre.animate([{ transform: 'none' }, { transform: 'translate(' + (d.left - m.left) + 'px,' + (d.top - m.top) + 'px) scale(' + (d.width / m.width) + ')' }],
-            { duration: 1300, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'forwards' });
-        setTimeout(mostrar, 2900);
+        }, 2200);
+        setTimeout(function () {
+            document.body.classList.remove('intro-activa');
+            overlay.classList.add('se-va');
+        }, 3400);
+        setTimeout(function () {
+            overlay.remove();
+            document.documentElement.style.overflow = '';
+        }, 3800);
     }
-    capa.addEventListener('click', abrir);
-    capa.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(); } });
-    capa.tabIndex = 0;
+    overlay.addEventListener('click', open);
+    overlay.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') open(); });
+    overlay.tabIndex = 0;
 }
 
 // ---------- Parallax suave de los adornos al hacer scroll ----------
