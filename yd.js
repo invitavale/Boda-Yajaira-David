@@ -4,7 +4,7 @@
    ========================================================= */
 (function () {
     'use strict';
-    const MAX_GENERAL = 6;
+    const MAX_GENERAL = 2;                      // máximo 2 personas por confirmación
     const $ = function (id) { return document.getElementById(id); };
 
     /* ---------- Portada fija: se aleja suavemente al hacer scroll ---------- */
@@ -104,7 +104,7 @@
     // Enlace personal: nombre y lugares del panel
     function conInvitado(g) {
         if (!g) return;
-        inv = g; max = Math.max(1, g.pases || 1);
+        inv = g; max = Math.min(MAX_GENERAL, Math.max(1, g.pases || 1));
         $('rNombre').value = g.nombre || '';
         ad = Math.min(ad, max); ni = Math.min(ni, max - ad);
         pintarPersonas();
