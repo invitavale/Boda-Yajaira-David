@@ -180,7 +180,7 @@ fieldset.campo { border: 0; margin: 0; padding: 0; min-width: 0; }
 /* Cuenta regresiva: verde suave */
 .cuenta-banda { background: #7A8763; }
 /* Mujeres centradas, mismo tamaño de figura que antes */
-.vest-img.vest-mujeres { width: 59%; }
+.vest-img.vest-mujeres { width: 92%; }
 /* Cartas detrás de las tarjetas: sin tono amarillo */
 .musgo .carta { filter: saturate(.25) brightness(1.02) contrast(1.2) drop-shadow(0 6px 8px rgba(60,50,30,.3)); }
 /* Itinerario: dorado más profundo, menos amarillo */
