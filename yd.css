@@ -143,43 +143,24 @@ fieldset.campo { border: 0; margin: 0; padding: 0; min-width: 0; }
 .rsvp-hoja input:focus, .rsvp-hoja textarea:focus { border-color: var(--verde-b); box-shadow: 0 0 0 3px rgba(86,98,63,.15); }
 .rsvp-hoja, .cuenta-banda { font-variant-numeric: lining-nums; }
 
+
 /* =========================================================
-   Versión limpia: crema y blanco, sin adornos oscuros
+   Menos verde: solo lo verde pasa a crema/blanco.
+   El fondo y el diseño colonial quedan igual.
    ========================================================= */
-html body { background: #EFE8DB; }
-.content.musgo { background: #F6F1E7; box-shadow: 0 -14px 34px rgba(70,55,30,.16); }
-.content.musgo::before { display: none; }
-.content.musgo::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .5;
-    background: radial-gradient(120% 40% at 50% 0%, rgba(255,255,255,.7), transparent 70%), radial-gradient(90% 30% at 50% 100%, rgba(226,214,190,.45), transparent 70%); }
-/* Fuera: cartas viejas, sellos de bronce, sobrecitos, etiquetas y flores oscuras */
-.musgo .carta, .musgo .sello-flot, .musgo .sobre-flot, .musgo .etq-mini, .musgo .tira-nombres, .musgo .m-deco, .musgo .hoja-flot, .musgo .etiqueta { display: none !important; }
-.sec-rec { padding-top: 0; }
-.sec-cer { padding-top: 0; }
-
-/* Papeles: blancos y limpios, sombra suave */
-.musgo .papel { border: 0; border-image: none; background: #FFFEFA; border-radius: 14px; padding: 1.5rem 1.1rem; filter: none;
-    box-shadow: 0 10px 28px rgba(120,100,65,.10), 0 1px 3px rgba(120,100,65,.08); }
-.musgo .papel::after { content: ''; position: absolute; inset: 7px; border: 1px solid rgba(176,141,87,.28); border-radius: 10px; pointer-events: none; }
-.papel-nombres, .papel-fecha, .papel-lugar, .papel-rec, .papel-hotel { width: 88%; margin-left: auto; margin-right: auto; }
-.musgo .sec-nombres { margin: 0 0 2.4rem; padding-top: .4rem; }
-
 /* Bloques que eran verdes: ahora blancos con detalles dorados */
-.musgo .verde { background: #FFFEFA; background-image: none; color: var(--negro); border: 0; outline: 0; border-radius: 14px;
-    box-shadow: 0 10px 28px rgba(120,100,65,.10), 0 1px 3px rgba(120,100,65,.08); }
-.musgo .verde::after { content: ''; position: absolute; inset: 7px; border: 1px solid rgba(176,141,87,.28); border-radius: 10px; pointer-events: none; }
-.musgo .verde .v-caps { color: var(--negro); }
-.musgo .verde-itin, .musgo .verde-regalo, .musgo .verde-faq { width: 88%; margin-left: auto; margin-right: auto; padding: 1.5rem 1rem; }
-.musgo .verde svg, .musgo .verde .v-ico { stroke: #9A7A45; }
+.musgo .verde { background: #FFFEFA; background-image: none; color: var(--negro); border-color: rgba(176,141,87,.55);
+    box-shadow: 0 10px 28px rgba(60,45,20,.22); }
+.musgo .verde .v-caps, .musgo .verde .v-pregunta { color: var(--negro); }
+.musgo .verde .v-texto { color: var(--gris); }
+.musgo .verde svg, .musgo .verde .v-ico, .musgo .t-ico svg { stroke: #9A7A45; }
 .musgo .t-dot { background: #FFFEFA; border-color: #B08D57; }
 .musgo .timeline::before { background: #DCCFB5; }
 .musgo .timeline .t-txt { color: var(--negro); }
 .musgo .timeline .t-txt small { color: var(--gris); }
-.musgo .t-ico svg { stroke: #9A7A45; }
-.fx .musgo .timeline::after, .fx .timeline::after { background: linear-gradient(#D9BE86, #B08D57); box-shadow: 0 0 6px rgba(217,190,134,.7); }
+.fx .timeline::after { background: linear-gradient(#D9BE86, #B08D57); box-shadow: 0 0 6px rgba(217,190,134,.7); }
 .fx .timeline li.on .t-ico svg { stroke: #8A6A35; }
 .fx .timeline li.on .t-dot { background: #B08D57; border-color: #F4E3BD; box-shadow: 0 0 8px rgba(200,160,90,.7); }
-.musgo .verde .v-pregunta, .musgo .verde .v-texto { color: var(--negro); }
-.musgo .verde .v-texto { color: var(--gris); }
 .verde-faq .faq details { background: #FBF8F1; border-color: #ECE3D2; }
 
 /* Regalos en orden: mensaje, sobres, cuenta */
@@ -187,31 +168,14 @@ html body { background: #EFE8DB; }
 .rg-tit { font-family: var(--caps); letter-spacing: .1em; font-size: 1.05rem; }
 .rg-txt { color: var(--gris); font-size: .95rem; margin-top: .2rem; }
 
-/* Vestimenta sin halo (el fondo ya es claro) */
-.vest { background: none; padding-top: .4rem; }
-
-/* Texto directo sobre el fondo: oscuro, sin sombra */
-.musgo .pie-nombres { color: var(--negro); text-shadow: none; }
-.musgo .pie-fecha { background: transparent; box-shadow: none; }
-
-/* Cuenta regresiva: verde suave, sin textura */
-.cuenta-banda { background: #7A8763; border-bottom: 0; }
-
-/* Confirmación: sobre crema, botón dorado */
-.musgo .arco-rsvp, .musgo .arco-rsvp-frente { filter: drop-shadow(0 10px 16px rgba(110,90,55,.22)); }
+/* Botones y detalles que eran verdes: dorado */
 .rsvp-hoja .btn.lleno { background: #B08D57; border-color: #9A7A45; color: #fff; }
 .rsvp-hoja .chip input:checked + span { background: #B08D57; border-color: #B08D57; }
 .rsvp-hoja .op:has(input:checked) { border-color: #B08D57; background: #FBF5E9; }
 .rsvp-hoja .op input { accent-color: #B08D57; }
 .rsvp-hoja .r-ok .check { background: #B08D57; }
-.rsvp-modal { background: rgba(60,50,35,.45); }
-.musgo .papel.rsvp-hoja, .papel.rsvp-hoja { border: 0; border-image: none; background: #FFFEFA; border-radius: 14px; padding: 1.4rem 1.1rem; filter: none; }
-
-/* Entrada: sobre crema sobre fondo claro */
-.intro .sobre { filter: drop-shadow(0 16px 22px rgba(110,90,55,.22)); }
-.musgo .papel-nombres, .musgo .papel-fecha, .musgo .papel-lugar, .musgo .papel-rec, .musgo .papel-hotel,
-.musgo .verde-itin, .musgo .verde-regalo, .musgo .verde-faq { width: 88% !important; margin-left: auto !important; margin-right: auto !important; transform-origin: 50% 50%; }
-.musgo .sec-fecha { padding-bottom: 0; margin-bottom: 2.4rem; }
 .music-button, .music-player .music-button { background: rgba(255,254,250,.94) !important; color: #9A7A45 !important; border: 1px solid rgba(176,141,87,.55) !important; }
 .music-button svg { stroke: #9A7A45; fill: #9A7A45; }
-.intro, .intro::before, html body { background: #EFE8DB !important; }
+
+/* Cuenta regresiva: verde suave */
+.cuenta-banda { background: #7A8763; }
