@@ -192,3 +192,8 @@ html.fx .musgo .timeline::after { background: linear-gradient(#B8955C, #9C7B45);
 html.fx .musgo .timeline li.on .t-ico svg { stroke: #9C7B45; }
 html.fx .musgo .timeline li.on .t-dot { background: #A8864F; border-color: #EFE4CC; box-shadow: 0 0 0 3px rgba(168,134,79,.15); }
 html.fx .musgo .timeline .t-txt { color: var(--negro); }
+/* Fotos de ceremonia y recepción: más suaves, que no resalten */
+.musgo .l-foto { filter: saturate(.32) sepia(.28) brightness(1.05) contrast(.9); opacity: .88;
+    -webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 55%, transparent 100%);
+            mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 55%, transparent 100%);
+    box-shadow: none; border: 0; }
