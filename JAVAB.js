@@ -3,7 +3,7 @@
    ========================================================= */
 
 // ---------- CONFIGURACIÓN (editar para cada boda) ----------
-const FECHA_BODA = '2027-03-20T18:30:00-04:00';
+const FECHA_BODA = '2027-03-20T17:50:00-04:00';
 // Nombre por invitado y confirmación: panel Invitavale (invitavale-rsvp.js, data-iv-evento en <body>).
 const UBICACIONES = {
     ceremony: 'https://maps.app.goo.gl/8ySvzNhiZj94DKgK8',   // Hyatt Centric, Santo Domingo

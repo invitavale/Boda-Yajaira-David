@@ -197,3 +197,28 @@ html.fx .musgo .timeline .t-txt { color: var(--negro); }
     -webkit-mask-image: radial-gradient(ellipse 62% 60% at 50% 50%, #000 40%, transparent 100%);
             mask-image: radial-gradient(ellipse 62% 60% at 50% 50%, #000 40%, transparent 100%);
     box-shadow: none; border: 0; }
+
+/* =========================================================
+   26 dic 2026: portada más suave, itinerario con 9 momentos
+   y confirmación más grande
+   ========================================================= */
+.hero-img { filter: saturate(.64) contrast(.8) brightness(calc(1.08 - var(--hp, 0) * .25)); }
+.hero::after { background: linear-gradient(rgba(70,54,30,.18), rgba(70,54,30,.36) 45%, rgba(70,54,30,.4)); }
+.h-cta { font-size: 1.3rem; font-weight: 600; letter-spacing: .12em; }
+.h-cta svg { width: 26px; }
+
+.verde-itin { width: 76%; margin-left: 18%; }
+.carta-itin { left: 6%; }
+.timeline .t-txt { font-size: .86rem; letter-spacing: .05em; }
+.timeline .t-txt small { font-size: .86rem; }
+
+.rsvp-arco { width: 94%; max-width: 440px; }
+.papel-rsvp .tit-caps { font-size: 1.4rem; font-weight: 600; letter-spacing: .02em; line-height: 1.15; }
+.papel-rsvp .r-texto { font-size: 1.12rem; line-height: 1.25; color: var(--negro); margin: .3rem 0 .6rem; }
+.papel-rsvp .btn-borde { font-size: 1.25rem; font-weight: 600; padding: .4rem 1.4rem; }
+.rsvp-hoja .tit-grande { font-size: 1.45rem; }
+.rsvp-hoja .campo > span, .rsvp-hoja .campo legend { font-size: 1.12rem; font-weight: 600; letter-spacing: .04em; }
+.rsvp-hoja .campo small { font-size: 1.02rem; }
+.rsvp-hoja .op { font-size: 1.15rem; }
+.rsvp-hoja .chip span { font-size: 1.05rem; }
+.rsvp-hoja .r-enviar { font-size: 1.25rem; font-weight: 600; }
